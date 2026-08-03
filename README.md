@@ -4,6 +4,8 @@
 
 在线访问：https://startaaa.github.io/personal_website/
 
+文章管理：[ARTICLE_GUIDE.md](ARTICLE_GUIDE.md)
+
 ## 功能
 
 - 响应式首页与文章详情页
@@ -34,6 +36,10 @@ personal_website/
 ├── images/favicon.svg  # 网站图标
 ├── js/script.js        # 全站交互
 ├── scripts/check-site.mjs # 发布前站点检查
+├── scripts/article-manager.mjs # 文章数据与页面同步
+├── data/articles.json  # 文章信息的唯一数据源
+├── manage-articles.cmd # 可双击运行的中文管理菜单
+├── ARTICLE_GUIDE.md    # 新增、修改和发布文章说明
 ├── index.html          # 首页
 ├── archive.html        # 文章归档页
 ├── about.html          # 关于我页面

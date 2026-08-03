@@ -16,6 +16,10 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check js/script.js
+      - name: Check generated article pages are synchronized
+        run: |
+          node scripts/article-manager.mjs build
+          git diff --exit-code
       - name: Check pages and local links
         run: node scripts/check-site.mjs
 

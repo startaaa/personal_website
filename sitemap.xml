@@ -10,6 +10,12 @@
         <loc>https://startaaa.github.io/personal_website/about.html</loc>
     </url>
     <url>
+        <loc>https://startaaa.github.io/personal_website/articles/git-deploy-notes.html</loc>
+    </url>
+    <url>
+        <loc>https://startaaa.github.io/personal_website/articles/javascript-notes.html</loc>
+    </url>
+    <url>
         <loc>https://startaaa.github.io/personal_website/articles/first-post.html</loc>
     </url>
     <url>
@@ -17,11 +23,5 @@
     </url>
     <url>
         <loc>https://startaaa.github.io/personal_website/articles/css-notes.html</loc>
-    </url>
-    <url>
-        <loc>https://startaaa.github.io/personal_website/articles/javascript-notes.html</loc>
-    </url>
-    <url>
-        <loc>https://startaaa.github.io/personal_website/articles/git-deploy-notes.html</loc>
     </url>
 </urlset>

@@ -21,6 +21,7 @@ function findHtmlFiles(directory) {
 
 const errors = [];
 const htmlFiles = findHtmlFiles(root);
+const articleDataFile = path.join(root, "data", "articles.json");
 
 for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
@@ -49,6 +50,29 @@ for (const file of htmlFiles) {
         const resolvedTarget = path.resolve(path.dirname(file), cleanTarget);
         if (!fs.existsSync(resolvedTarget)) {
             errors.push(`${relativeFile}: 找不到 ${target}`);
+        }
+    }
+}
+
+if (fs.existsSync(articleDataFile)) {
+    const articles = JSON.parse(fs.readFileSync(articleDataFile, "utf8"));
+    const slugs = new Set();
+
+    for (const article of articles) {
+        if (slugs.has(article.slug)) {
+            errors.push(`data/articles.json: slug 重复 ${article.slug}`);
+        }
+        slugs.add(article.slug);
+
+        const articleFile = path.join(root, "articles", `${article.slug}.html`);
+        if (!fs.existsSync(articleFile)) {
+            errors.push(`data/articles.json: 缺少 articles/${article.slug}.html`);
+            continue;
+        }
+
+        const articleHtml = fs.readFileSync(articleFile, "utf8");
+        if (!articleHtml.includes("<!-- ARTICLE_BODY_START -->") || !articleHtml.includes("<!-- ARTICLE_BODY_END -->")) {
+            errors.push(`articles/${article.slug}.html: 缺少正文编辑边界`);
         }
     }
 }
