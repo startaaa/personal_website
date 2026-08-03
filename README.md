@@ -2,6 +2,8 @@
 
 一个使用原生 HTML、CSS 和 JavaScript 构建的响应式个人技术博客。
 
+在线访问：https://startaaa.github.io/personal_website/
+
 ## 功能
 
 - 响应式首页与文章详情页
