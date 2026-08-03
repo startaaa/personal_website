@@ -10,6 +10,10 @@
 - 浅色、深色主题切换与本地保存
 - 按分类筛选文章
 - 按关键词搜索文章
+- 搜索结果数量与一键清空
+- 文章目录、阅读进度和代码复制
+- 原生分享、链接复制和本地反馈
+- RSS 订阅与自定义 404 页面
 - 上一篇、下一篇文章导航
 - 返回顶部按钮
 - 基础 SEO 与无障碍支持
@@ -28,11 +32,14 @@ personal_website/
 ├── css/style.css       # 全站样式
 ├── images/favicon.svg  # 网站图标
 ├── js/script.js        # 全站交互
+├── scripts/check-site.mjs # 发布前站点检查
 ├── index.html          # 首页
 ├── archive.html        # 文章归档页
 ├── about.html          # 关于我页面
 ├── sitemap.xml         # 搜索引擎站点地图
 ├── robots.txt          # 搜索引擎抓取规则
+├── feed.xml            # RSS 订阅
+├── 404.html            # 自定义错误页
 ├── BLOG_PLAN.md        # 建设计划书
 ├── PRACTICAL_BLOG_PLAN.md # 实用化建设计划书
 └── README.md           # 项目说明

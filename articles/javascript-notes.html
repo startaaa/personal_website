@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JavaScript 入门笔记，认识 DOM、事件监听和 localStorage 的基本作用。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="JavaScript 入门：让页面产生交互">
+    <meta property="og:description" content="理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/javascript-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/javascript-notes.html">
+    <title>JavaScript 入门：让页面产生交互</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>JavaScript 入门：让页面产生交互</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">JavaScript 入门</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">JavaScript</span>
+                <time datetime="2026-08-03">2026年8月3日</time>
+                <span>更新于 2026年8月3日</span>
+                <span>约 4 分钟阅读</span>
+            </div>
+            <p>HTML 提供结构，CSS 负责外观，而 JavaScript 让页面能够响应用户操作。</p>
+
+            <h2>认识 DOM</h2>
+            <p>DOM 是浏览器提供的网页对象模型。JavaScript 可以通过它查找、读取和修改 HTML 元素。</p>
+            <pre><code>const title = document.querySelector("h1");
+title.textContent = "新的标题";</code></pre>
+
+            <h2>监听用户事件</h2>
+            <p>事件监听可以让代码在点击、输入或滚动等操作发生时执行。</p>
+            <pre><code>button.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+});</code></pre>
+
+            <h2>保存简单状态</h2>
+            <p>localStorage 可以在浏览器中保存少量字符串数据。本博客使用它记住深色模式和文章反馈。</p>
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="css-notes.html">CSS 入门：让网页更美观</a>
+                <a href="git-deploy-notes.html">使用 Git 和 GitHub Pages 发布网站</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="css-notes.html">← 上一篇：CSS 入门</a>
+                <a href="git-deploy-notes.html">下一篇：Git 与部署 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

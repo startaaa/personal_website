@@ -5,8 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="牛石雷个人技术博客的文章归档，集中浏览 HTML、CSS 和网站开发学习笔记。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="文章归档｜牛石雷的个人博客">
+    <meta property="og:description" content="集中浏览 HTML、CSS、JavaScript 和 Git 学习笔记。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/archive.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/archive.html">
     <title>文章归档｜我的个人博客</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="feed.xml">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -30,8 +36,37 @@
                 <p>这里按发布时间整理了博客中的全部学习记录。</p>
             </div>
 
+            <input id="search-input" type="search" placeholder="搜索归档文章..." aria-label="搜索归档文章">
+            <div class="filter-buttons">
+                <button class="active" type="button" data-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-filter="html" aria-pressed="false">HTML</button>
+                <button type="button" data-filter="css" aria-pressed="false">CSS</button>
+                <button type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                <button type="button" data-filter="git" aria-pressed="false">Git</button>
+            </div>
+            <div class="result-summary">
+                <span id="result-count">共 5 篇文章</span>
+                <button id="clear-filters" type="button">清空搜索与筛选</button>
+            </div>
+
             <ol class="archive-list">
-                <li>
+                <li data-category="git" data-tags="Git GitHub Pages 部署 版本管理">
+                    <time datetime="2026-08-03">2026年8月3日</time>
+                    <div>
+                        <span class="article-tag">Git</span>
+                        <a href="articles/git-deploy-notes.html">使用 Git 和 GitHub Pages 发布网站</a>
+                        <p>认识版本提交、远程推送和自动发布的完整流程。</p>
+                    </div>
+                </li>
+                <li data-category="javascript" data-tags="JavaScript DOM 事件 localStorage">
+                    <time datetime="2026-08-03">2026年8月3日</time>
+                    <div>
+                        <span class="article-tag">JavaScript</span>
+                        <a href="articles/javascript-notes.html">JavaScript 入门：让页面产生交互</a>
+                        <p>理解 DOM、事件监听和本地存储的基本作用。</p>
+                    </div>
+                </li>
+                <li data-category="html" data-tags="入门 网站 HTML">
                     <time datetime="2026-07-17">2026年7月17日</time>
                     <div>
                         <span class="article-tag">HTML</span>
@@ -39,7 +74,7 @@
                         <p>记录我从零开始学习网站开发的过程。</p>
                     </div>
                 </li>
-                <li>
+                <li data-category="html" data-tags="HTML 语义化 标签">
                     <time datetime="2026-07-16">2026年7月16日</time>
                     <div>
                         <span class="article-tag">HTML</span>
@@ -47,7 +82,7 @@
                         <p>认识 HTML 常用标签，并理解网页的基本结构。</p>
                     </div>
                 </li>
-                <li>
+                <li data-category="css" data-tags="CSS 样式 盒模型 响应式">
                     <time datetime="2026-07-15">2026年7月15日</time>
                     <div>
                         <span class="article-tag">CSS</span>
@@ -56,6 +91,7 @@
                     </div>
                 </li>
             </ol>
+            <p id="no-results" hidden>没有找到符合条件的文章。</p>
         </section>
     </main>
 

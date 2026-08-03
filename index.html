@@ -5,8 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="牛石雷的个人技术博客，记录 HTML、CSS 和 JavaScript 的学习过程。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="牛石雷的个人技术博客">
+    <meta property="og:description" content="记录 HTML、CSS、JavaScript、Git 和网站开发学习过程。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/">
     <title>我的个人博客</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="feed.xml">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -37,17 +43,39 @@
 
             <div class="profile-stats" aria-label="博客数据">
                 <div>
-                    <strong>3</strong>
+                    <strong>5</strong>
                     <span>篇文章</span>
                 </div>
                 <div>
-                    <strong>3</strong>
+                    <strong>4</strong>
                     <span>个学习主题</span>
                 </div>
                 <div>
                     <strong>持续更新</strong>
                     <span>博客状态</span>
                 </div>
+            </div>
+        </section>
+
+        <section id="featured">
+            <div class="section-heading-row">
+                <div>
+                    <p class="profile-label">FEATURED</p>
+                    <h2>精选文章</h2>
+                </div>
+                <a href="archive.html">查看全部 →</a>
+            </div>
+            <div class="featured-grid">
+                <a href="articles/javascript-notes.html">
+                    <span class="article-tag">JavaScript</span>
+                    <strong>JavaScript 入门：让页面产生交互</strong>
+                    <span>理解 DOM、事件和本地存储如何配合工作。</span>
+                </a>
+                <a href="articles/git-deploy-notes.html">
+                    <span class="article-tag">Git</span>
+                    <strong>使用 Git 和 GitHub Pages 发布网站</strong>
+                    <span>认识提交、推送和静态网站部署的完整流程。</span>
+                </a>
             </div>
         </section>
 
@@ -58,8 +86,14 @@
                 <button class="active" type="button" data-filter="all" aria-pressed="true">全部</button>
                 <button type="button" data-filter="html" aria-pressed="false">HTML</button>
                 <button type="button" data-filter="css" aria-pressed="false">CSS</button>
+                <button type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                <button type="button" data-filter="git" aria-pressed="false">Git</button>
             </div>
-            <article data-category="html">
+            <div class="result-summary">
+                <span id="result-count">共 5 篇文章</span>
+                <button id="clear-filters" type="button">清空搜索与筛选</button>
+            </div>
+            <article data-category="html" data-tags="入门 网站 HTML">
                 <h3>我的第一篇博客</h3>
                 <div class="article-meta">
                     <span class="article-tag">HTML</span>
@@ -71,7 +105,7 @@
 
             </article>
 
-            <article data-category="html">
+            <article data-category="html" data-tags="HTML 语义化 标签">
                 <h3>HTML 基础学习笔记</h3>
                 <div class="article-meta">
                     <span class="article-tag">HTML</span>
@@ -83,7 +117,7 @@
 
             </article>
 
-            <article data-category="css">
+            <article data-category="css" data-tags="CSS 样式 盒模型 响应式">
                 <h3>CSS 入门：让网页更美观</h3>
                 <div class="article-meta">
                     <span class="article-tag">CSS</span>
@@ -93,6 +127,27 @@
                 <p>学习颜色、间距、边框和页面布局等基础知识。</p>
                 <a href="articles/css-notes.html">阅读全文 →</a>
 
+            </article>
+            <article data-category="javascript" data-tags="JavaScript DOM 事件 localStorage">
+                <h3>JavaScript 入门：让页面产生交互</h3>
+                <div class="article-meta">
+                    <span class="article-tag">JavaScript</span>
+                    <time datetime="2026-08-03">2026年8月3日</time>
+                    <span>约 4 分钟阅读</span>
+                </div>
+                <p>理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。</p>
+                <a href="articles/javascript-notes.html">阅读全文 →</a>
+            </article>
+
+            <article data-category="git" data-tags="Git GitHub Pages 部署 版本管理">
+                <h3>使用 Git 和 GitHub Pages 发布网站</h3>
+                <div class="article-meta">
+                    <span class="article-tag">Git</span>
+                    <time datetime="2026-08-03">2026年8月3日</time>
+                    <span>约 4 分钟阅读</span>
+                </div>
+                <p>认识版本提交、远程推送和 GitHub Pages 自动发布的完整流程。</p>
+                <a href="articles/git-deploy-notes.html">阅读全文 →</a>
             </article>
             <p id="no-results" hidden>没有找到符合条件的文章。</p>
         </section>

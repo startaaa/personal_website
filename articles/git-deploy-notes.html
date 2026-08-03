@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Git 与 GitHub Pages 学习笔记，介绍版本提交、远程推送和静态网站发布流程。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="使用 Git 和 GitHub Pages 发布网站">
+    <meta property="og:description" content="认识版本提交、远程推送和 GitHub Pages 自动发布流程。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/git-deploy-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/git-deploy-notes.html">
+    <title>使用 Git 和 GitHub Pages 发布网站</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>使用 Git 和 GitHub Pages 发布网站</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Git 与 GitHub Pages</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Git</span>
+                <time datetime="2026-08-03">2026年8月3日</time>
+                <span>更新于 2026年8月3日</span>
+                <span>约 4 分钟阅读</span>
+            </div>
+            <p>Git 负责记录代码版本，GitHub 保存远程仓库，GitHub Pages 则把静态文件发布成公开网站。</p>
+
+            <h2>记录本地版本</h2>
+            <p>完成一次有意义的修改后，可以创建一个清晰的版本记录。</p>
+            <pre><code>git add .
+git commit -m "描述本次修改"</code></pre>
+
+            <h2>推送到远程仓库</h2>
+            <p>git push 会把本地提交上传到 GitHub。它不会自动提交尚未记录的文件修改。</p>
+            <pre><code>git push</code></pre>
+
+            <h2>GitHub Pages 如何发布</h2>
+            <p>Pages 从 main 分支读取 index.html、CSS、JavaScript 和图片，并通过 HTTPS 地址提供给浏览器。</p>
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="javascript-notes.html">JavaScript 入门：让页面产生交互</a>
+                <a href="first-post.html">我的第一篇博客</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="javascript-notes.html">← 上一篇：JavaScript 入门</a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
