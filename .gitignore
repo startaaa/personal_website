@@ -6,3 +6,4 @@ Thumbs.db
 # 日志和临时输出
 *.log
 tmp/
+.tools/
