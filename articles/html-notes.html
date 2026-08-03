@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HTML 基础学习笔记，介绍常用语义标签、属性和网页结构。">
+    <title>HTML 基础学习笔记</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>HTML 基础学习笔记</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../index.html#articles">文章</a>
+            <a href="../index.html#about">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">HTML</span>
+                <time datetime="2026-07-16">2026年7月16日</time>
+                <span>约 3 分钟阅读</span>
+            </div>
+            <p>HTML 是网页的骨架，用来描述网页内容的结构和含义。</p>
+
+            <h2>常用的结构标签</h2>
+            <p>
+                header 表示页头，nav 表示导航，main 表示主要内容，
+                article 表示独立文章，footer 表示页脚。
+            </p>
+
+            <h2>标签、属性和内容</h2>
+            <p>
+                HTML 元素通常由开始标签、内容和结束标签组成。
+                href、class 和 id 等属性可以为元素补充信息。
+            </p>
+
+            <p>使用语义清晰的标签，可以让代码更容易阅读和维护。</p>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="first-post.html">← 上一篇：我的第一篇博客</a>
+                <a href="css-notes.html">下一篇：CSS 入门 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

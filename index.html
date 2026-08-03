@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="牛石雷的个人技术博客，记录 HTML、CSS 和 JavaScript 的学习过程。">
+    <title>我的个人博客</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>我的个人博客</h1>
+
+        <nav>
+            <a class="current" href="index.html" aria-current="page">首页</a>
+            <a href="#articles">文章</a>
+            <a href="#about">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+
+    </header>
+
+    <main id="main-content">
+        <section id="about">
+            <div class="profile">
+                <div class="profile-avatar" aria-hidden="true">牛</div>
+                <div class="profile-info">
+                    <p class="profile-label">关于我</p>
+                    <h2>你好，我是牛石雷</h2>
+                    <p>我正在学习前端开发，并在这里记录 HTML、CSS 和 JavaScript 的学习过程。</p>
+                </div>
+            </div>
+
+            <div class="profile-stats" aria-label="博客数据">
+                <div>
+                    <strong>3</strong>
+                    <span>篇文章</span>
+                </div>
+                <div>
+                    <strong>3</strong>
+                    <span>个学习主题</span>
+                </div>
+                <div>
+                    <strong>持续更新</strong>
+                    <span>博客状态</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="articles">
+            <h2>最新文章</h2>
+            <input id="search-input" type="search" placeholder="搜索文章标题..." aria-label="搜索文章标题">
+            <div class="filter-buttons">
+                <button class="active" type="button" data-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-filter="html" aria-pressed="false">HTML</button>
+                <button type="button" data-filter="css" aria-pressed="false">CSS</button>
+            </div>
+            <article data-category="html">
+                <h3>我的第一篇博客</h3>
+                <div class="article-meta">
+                    <span class="article-tag">HTML</span>
+                    <time datetime="2026-07-17">2026年7月17日</time>
+                    <span>约 2 分钟阅读</span>
+                </div>
+                <p>记录我从零开始学习网站开发的过程。</p>
+                <a href="articles/first-post.html">阅读全文 →</a>
+
+            </article>
+
+            <article data-category="html">
+                <h3>HTML 基础学习笔记</h3>
+                <div class="article-meta">
+                    <span class="article-tag">HTML</span>
+                    <time datetime="2026-07-16">2026年7月16日</time>
+                    <span>约 3 分钟阅读</span>
+                </div>
+                <p>认识 HTML 常用标签，并理解网页的基本结构。</p>
+                <a href="articles/html-notes.html">阅读全文 →</a>
+
+            </article>
+
+            <article data-category="css">
+                <h3>CSS 入门：让网页更美观</h3>
+                <div class="article-meta">
+                    <span class="article-tag">CSS</span>
+                    <time datetime="2026-07-15">2026年7月15日</time>
+                    <span>约 3 分钟阅读</span>
+                </div>
+                <p>学习颜色、间距、边框和页面布局等基础知识。</p>
+                <a href="articles/css-notes.html">阅读全文 →</a>
+
+            </article>
+            <p id="no-results" hidden>没有找到符合条件的文章。</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

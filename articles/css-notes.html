@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSS 入门学习笔记，介绍基本语法、样式规则和盒模型。">
+    <title>CSS 入门：让网页更美观</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>CSS 入门：让网页更美观</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../index.html#articles">文章</a>
+            <a href="../index.html#about">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">CSS</span>
+                <time datetime="2026-07-15">2026年7月15日</time>
+                <span>约 3 分钟阅读</span>
+            </div>
+            <p>CSS 用来控制网页的颜色、字体、间距和布局。</p>
+
+            <h2>CSS 的基本格式</h2>
+            <p>
+                一条 CSS 规则由选择器和声明块组成。选择器负责找到元素，
+                声明块中的属性和值负责设置元素的外观。
+            </p>
+
+            <h2>盒模型</h2>
+            <p>
+                每个 HTML 元素都可以看成一个盒子，盒子由内容、内边距、
+                边框和外边距组成。
+            </p>
+
+            <p>理解盒模型后，调整页面尺寸和间距会更加直观。</p>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="html-notes.html">← 上一篇：HTML 基础学习笔记</a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
