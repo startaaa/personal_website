@@ -140,6 +140,99 @@ section {
     display: block;
 }
 
+/* 独立页面 */
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    margin: 4px 0 8px;
+}
+
+.page-heading p {
+    margin: 0;
+}
+
+.archive-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.archive-list li {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.archive-list time {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.archive-list a {
+    margin-left: 8px;
+    color: #1d4ed8;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.archive-list a:hover {
+    text-decoration: underline;
+}
+
+.archive-list p {
+    margin: 8px 0 0;
+    color: #64748b;
+}
+
+.about-profile {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.about-content {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.about-content h2 {
+    margin: 32px 0 10px;
+    color: #1e3a8a;
+}
+
+.learning-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.learning-list li {
+    padding: 16px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+.learning-list strong,
+.learning-list span {
+    display: block;
+}
+
+.learning-list strong {
+    color: #2563eb;
+}
+
+.learning-list span {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 14px;
+}
+
 .profile-stats strong {
     color: #2563eb;
     font-size: 18px;
@@ -318,6 +411,27 @@ body.dark-mode .profile-stats span {
     color: #94a3b8;
 }
 
+body.dark-mode .archive-list li,
+body.dark-mode .about-profile {
+    border-color: #4b5563;
+}
+
+body.dark-mode .archive-list time,
+body.dark-mode .archive-list p,
+body.dark-mode .learning-list span {
+    color: #b0b7c3;
+}
+
+body.dark-mode .archive-list a,
+body.dark-mode .about-content h2,
+body.dark-mode .learning-list strong {
+    color: #93c5fd;
+}
+
+body.dark-mode .learning-list li {
+    background-color: #111827;
+}
+
 body.dark-mode #theme-button {
     color: #e5e7eb;
     background-color: #334155;
@@ -468,6 +582,15 @@ body.dark-mode #back-to-top {
     }
 
     .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .archive-list li {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .learning-list {
         grid-template-columns: 1fr;
     }
 

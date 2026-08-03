@@ -29,6 +29,10 @@ personal_website/
 ├── images/favicon.svg  # 网站图标
 ├── js/script.js        # 全站交互
 ├── index.html          # 首页
+├── archive.html        # 文章归档页
+├── about.html          # 关于我页面
+├── sitemap.xml         # 搜索引擎站点地图
+├── robots.txt          # 搜索引擎抓取规则
 ├── BLOG_PLAN.md        # 建设计划书
 └── README.md           # 项目说明
 ```
