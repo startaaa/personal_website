@@ -317,6 +317,15 @@ JavaScript 控制台错误        0
 手机横向滚动                 0
 ```
 
+本轮 GitHub Actions Lighthouse 实测结果（2026年8月3日）：
+
+```text
+首页：       Performance 97 / Accessibility 95 / Best Practices 100 / SEO 100
+JavaScript： Performance 96 / Accessibility 96 / Best Practices 100 / SEO 100
+```
+
+两个受测页面均达到本计划设定的 90 分目标。
+
 ## 阶段 E：内容系统升级
 
 触发条件：文章达到约 10 至 15 篇，或手工同步首页和归档已经明显费时。
