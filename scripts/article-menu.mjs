@@ -32,10 +32,35 @@ async function ask(question, defaultValue = "") {
     return answer || String(defaultValue);
 }
 
+function normalizeSlug(value) {
+    return value
+        .toLowerCase()
+        .trim()
+        .replace(/['’]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .replace(/-{2,}/g, "-");
+}
+
+async function askForSlug() {
+    while (true) {
+        const original = await ask("英文文件名，例如 chicken-and-egg");
+        const normalized = normalizeSlug(original);
+        if (!normalized) {
+            console.log("文件名至少需要包含一个英文字母或数字，请重新输入。");
+            continue;
+        }
+        if (normalized !== original) {
+            console.log(`已自动转换为：${normalized}`);
+        }
+        return normalized;
+    }
+}
+
 async function addArticle() {
     const today = new Date().toISOString().slice(0, 10);
     const title = await ask("文章标题");
-    const slug = await ask("英文文件名，例如 learning-fetch");
+    const slug = await askForSlug();
     const description = await ask("文章摘要");
     const category = await ask("分类英文名", "javascript");
     const categoryLabel = await ask("分类显示名称", "JavaScript");

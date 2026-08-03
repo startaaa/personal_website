@@ -30,11 +30,11 @@ manage-articles.cmd
 字段说明：
 
 - 文章标题：页面上显示的中文标题。
-- slug：文章的英文文件名，例如 `learning-fetch`，只能使用小写字母、数字和连字符。
+- slug：文章的英文文件名。可以输入英文短语，系统会自动转换，例如 `A chicken and egg situation` 会变成 `a-chicken-and-egg-situation`。
 - 文章摘要：显示在首页和归档页中的简短介绍。
 - 分类英文名：例如 `javascript`、`git`。
 - 分类显示名称：例如 `JavaScript`、`Git`。
-- 标签：使用英文逗号分隔，例如 `JavaScript,网络请求,Fetch`。
+- 标签：使用英文或中文逗号分隔，例如 `JavaScript,网络请求,Fetch`。
 - 日期：必须使用 `YYYY-MM-DD`，例如 `2026-08-03`。
 - 阅读时间：填写整数分钟数。
 - 精选：输入 `y` 表示在首页精选区域展示，输入 `n` 表示不精选。
