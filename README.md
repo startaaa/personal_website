@@ -34,6 +34,7 @@ personal_website/
 ├── sitemap.xml         # 搜索引擎站点地图
 ├── robots.txt          # 搜索引擎抓取规则
 ├── BLOG_PLAN.md        # 建设计划书
+├── PRACTICAL_BLOG_PLAN.md # 实用化建设计划书
 └── README.md           # 项目说明
 ```
 
