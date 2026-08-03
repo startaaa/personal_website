@@ -40,6 +40,7 @@
             <div class="filter-buttons">
                 <!-- FILTERS_START -->
                 <button class="active" type="button" data-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-filter="log" aria-pressed="false">log</button>
                 <button type="button" data-filter="git" aria-pressed="false">Git</button>
                 <button type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
                 <button type="button" data-filter="html" aria-pressed="false">HTML</button>
@@ -47,12 +48,20 @@
                 <!-- FILTERS_END -->
             </div>
             <div class="result-summary">
-                <span id="result-count">共 5 篇文章</span>
+                <span id="result-count">共 6 篇文章</span>
                 <button id="clear-filters" type="button">清空搜索与筛选</button>
             </div>
 
             <ol class="archive-list">
                 <!-- ARCHIVE_START -->
+                <li data-category="log" data-tags="log">
+                    <time datetime="2026-08-23">2026年8月23日</time>
+                    <div>
+                        <span class="article-tag">log</span>
+                        <a href="articles/a-chicken-and-egg-situation.html">A chicken and egg situation</a>
+                        <p>chicken-egg</p>
+                    </div>
+                </li>
                 <li data-category="git" data-tags="Git GitHub Pages 部署 版本管理">
                     <time datetime="2026-08-03">2026年8月3日</time>
                     <div>

@@ -1,11 +1,30 @@
 [
   {
+    "slug": "a-chicken-and-egg-situation",
+    "title": "A chicken and egg situation",
+    "description": "chicken-egg",
+    "category": "log",
+    "categoryLabel": "log",
+    "tags": [
+      "log"
+    ],
+    "publishedDate": "2026-08-23",
+    "updatedDate": "2026-08-23",
+    "readingTime": 5,
+    "featured": true
+  },
+  {
     "slug": "git-deploy-notes",
     "title": "使用 Git 和 GitHub Pages 发布网站",
     "description": "认识版本提交、远程推送和 GitHub Pages 自动发布的完整流程。",
     "category": "git",
     "categoryLabel": "Git",
-    "tags": ["Git", "GitHub Pages", "部署", "版本管理"],
+    "tags": [
+      "Git",
+      "GitHub Pages",
+      "部署",
+      "版本管理"
+    ],
     "publishedDate": "2026-08-03",
     "updatedDate": "2026-08-03",
     "readingTime": 4,
@@ -17,7 +36,12 @@
     "description": "理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。",
     "category": "javascript",
     "categoryLabel": "JavaScript",
-    "tags": ["JavaScript", "DOM", "事件", "localStorage"],
+    "tags": [
+      "JavaScript",
+      "DOM",
+      "事件",
+      "localStorage"
+    ],
     "publishedDate": "2026-08-03",
     "updatedDate": "2026-08-03",
     "readingTime": 4,
@@ -29,7 +53,11 @@
     "description": "记录我从零开始学习网站开发的过程。",
     "category": "html",
     "categoryLabel": "HTML",
-    "tags": ["入门", "网站", "HTML"],
+    "tags": [
+      "入门",
+      "网站",
+      "HTML"
+    ],
     "publishedDate": "2026-07-17",
     "updatedDate": "2026-08-03",
     "readingTime": 2,
@@ -41,7 +69,11 @@
     "description": "认识 HTML 常用标签，并理解网页的基本结构。",
     "category": "html",
     "categoryLabel": "HTML",
-    "tags": ["HTML", "语义化", "标签"],
+    "tags": [
+      "HTML",
+      "语义化",
+      "标签"
+    ],
     "publishedDate": "2026-07-16",
     "updatedDate": "2026-08-03",
     "readingTime": 3,
@@ -53,7 +85,12 @@
     "description": "学习颜色、间距、边框和页面布局等基础知识。",
     "category": "css",
     "categoryLabel": "CSS",
-    "tags": ["CSS", "样式", "盒模型", "响应式"],
+    "tags": [
+      "CSS",
+      "样式",
+      "盒模型",
+      "响应式"
+    ],
     "publishedDate": "2026-07-15",
     "updatedDate": "2026-08-03",
     "readingTime": 3,

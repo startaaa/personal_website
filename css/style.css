@@ -92,18 +92,16 @@ section {
 }
 
 .profile-avatar {
-    display: flex;
+    display: block;
     flex: 0 0 84px;
-    align-items: center;
-    justify-content: center;
     width: 84px;
     height: 84px;
-    color: white;
-    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    background-color: #1f2937;
+    border: 3px solid white;
     border-radius: 50%;
-    font-size: 36px;
-    font-weight: bold;
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+    object-fit: cover;
+    object-position: center 28%;
 }
 
 .profile-info h2 {
@@ -376,12 +374,43 @@ article a:hover {
 
 .post-content > p {
     margin: 0 0 18px;
+    text-align: justify;
+    text-indent: 2em;
+    overflow-wrap: anywhere;
 }
 
 .post-content h2 {
     margin: 32px 0 12px;
     color: #1e3a8a;
     line-height: 1.35;
+}
+
+.post-content h3 {
+    margin: 24px 0 10px;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.post-content ul,
+.post-content ol {
+    margin: 0 0 20px;
+    padding-left: 2em;
+}
+
+.post-content li + li {
+    margin-top: 6px;
+}
+
+.post-content blockquote {
+    margin: 20px 0;
+    padding: 12px 18px;
+    color: #475569;
+    background-color: #f8fafc;
+    border-left: 4px solid #94a3b8;
+}
+
+.post-content blockquote p {
+    margin: 0;
 }
 
 .breadcrumbs {
@@ -594,6 +623,16 @@ body.dark-mode .post-content h2 {
     color: #93c5fd;
 }
 
+body.dark-mode .post-content h3 {
+    color: #cbd5e1;
+}
+
+body.dark-mode .post-content blockquote {
+    color: #cbd5e1;
+    background-color: #111827;
+    border-color: #64748b;
+}
+
 body.dark-mode .post-navigation {
     border-color: #4b5563;
 }
@@ -632,6 +671,10 @@ body.dark-mode header {
 
 body.dark-mode .profile-stats div {
     background-color: #111827;
+}
+
+body.dark-mode .profile-avatar {
+    border-color: #334155;
 }
 
 body.dark-mode .profile-label,

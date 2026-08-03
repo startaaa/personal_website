@@ -33,7 +33,7 @@
     <main id="main-content">
         <section id="about">
             <div class="profile">
-                <div class="profile-avatar" aria-hidden="true">牛</div>
+                <img class="profile-avatar" src="images/images.jpg" alt="红黑色人物与鬼面风格的博客头像" width="168" height="168">
                 <div class="profile-info">
                     <p class="profile-label">关于我</p>
                     <h2>你好，我是牛石雷</h2>
@@ -43,11 +43,11 @@
 
             <div class="profile-stats" aria-label="博客数据">
                 <div>
-                    <strong id="article-count">5</strong>
+                    <strong id="article-count">6</strong>
                     <span>篇文章</span>
                 </div>
                 <div>
-                    <strong id="topic-count">4</strong>
+                    <strong id="topic-count">5</strong>
                     <span>个学习主题</span>
                 </div>
                 <div>
@@ -67,6 +67,11 @@
             </div>
             <div class="featured-grid">
                 <!-- FEATURED_START -->
+                <a href="articles/a-chicken-and-egg-situation.html">
+                    <span class="article-tag">log</span>
+                    <strong>A chicken and egg situation</strong>
+                    <span>chicken-egg</span>
+                </a>
                 <a href="articles/git-deploy-notes.html">
                     <span class="article-tag">Git</span>
                     <strong>使用 Git 和 GitHub Pages 发布网站</strong>
@@ -87,6 +92,7 @@
             <div class="filter-buttons">
                 <!-- FILTERS_START -->
                 <button class="active" type="button" data-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-filter="log" aria-pressed="false">log</button>
                 <button type="button" data-filter="git" aria-pressed="false">Git</button>
                 <button type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
                 <button type="button" data-filter="html" aria-pressed="false">HTML</button>
@@ -94,10 +100,21 @@
                 <!-- FILTERS_END -->
             </div>
             <div class="result-summary">
-                <span id="result-count">共 5 篇文章</span>
+                <span id="result-count">共 6 篇文章</span>
                 <button id="clear-filters" type="button">清空搜索与筛选</button>
             </div>
             <!-- ARTICLES_START -->
+            <article data-category="log" data-tags="log">
+                <h3>A chicken and egg situation</h3>
+                <div class="article-meta">
+                    <span class="article-tag">log</span>
+                    <time datetime="2026-08-23">2026年8月23日</time>
+                    <span>约 5 分钟阅读</span>
+                </div>
+                <p>chicken-egg</p>
+                <a href="articles/a-chicken-and-egg-situation.html">阅读全文 →</a>
+            </article>
+
             <article data-category="git" data-tags="Git GitHub Pages 部署 版本管理">
                 <h3>使用 Git 和 GitHub Pages 发布网站</h3>
                 <div class="article-meta">
