@@ -1,56 +1,29 @@
 const themeButton = document.querySelector("#theme-button");
 const savedTheme = localStorage.getItem("theme");
 
-// 桌面端鼠标滚轮惯性滚动：缓和滚轮每一格造成的突然跳跃。
-// 触摸设备、缩放操作以及系统要求减少动画时继续使用浏览器原生滚动。
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const canUseSmoothWheel = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+// 首页封面视差：保留原生滚动，只让背景随滚动缓慢放大和下移。
+// 使用 requestAnimationFrame 合并高频滚动事件，避免画面抖动。
+const homeHero = document.querySelector(".home-page > header");
 
-if (canUseSmoothWheel && !prefersReducedMotion.matches) {
-    let smoothScrollTarget = window.scrollY;
-    let smoothScrollCurrent = window.scrollY;
-    let smoothScrollFrame = 0;
+if (homeHero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let heroAnimationFrame = 0;
 
-    function limitScrollPosition(value) {
-        return Math.max(0, Math.min(value, document.documentElement.scrollHeight - window.innerHeight));
+    function updateHeroParallax() {
+        const progress = Math.min(1, Math.max(0, window.scrollY / homeHero.offsetHeight));
+        homeHero.style.setProperty("--hero-scale", (1 + progress * 0.16).toFixed(4));
+        homeHero.style.setProperty("--hero-shift", (progress * 42).toFixed(2) + "px");
+        homeHero.style.setProperty("--hero-content-shift", (progress * 72).toFixed(2) + "px");
+        homeHero.style.setProperty("--hero-content-opacity", Math.max(0, 1 - progress * 1.8).toFixed(3));
+        heroAnimationFrame = 0;
     }
 
-    function runSmoothScroll() {
-        smoothScrollCurrent += (smoothScrollTarget - smoothScrollCurrent) * 0.14;
-
-        if (Math.abs(smoothScrollTarget - smoothScrollCurrent) < 0.5) {
-            smoothScrollCurrent = smoothScrollTarget;
-            window.scrollTo(0, smoothScrollCurrent);
-            smoothScrollFrame = 0;
-            return;
-        }
-
-        window.scrollTo(0, smoothScrollCurrent);
-        smoothScrollFrame = window.requestAnimationFrame(runSmoothScroll);
-    }
-
-    window.addEventListener("wheel", function (event) {
-        if (event.ctrlKey || event.metaKey) {
-            return;
-        }
-
-        event.preventDefault();
-        const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? window.innerHeight : 1;
-        smoothScrollTarget = limitScrollPosition(smoothScrollTarget + event.deltaY * unit);
-
-        if (!smoothScrollFrame) {
-            smoothScrollCurrent = window.scrollY;
-            smoothScrollFrame = window.requestAnimationFrame(runSmoothScroll);
-        }
-    }, { passive: false });
-
-    // 滚动条拖动、键盘翻页或脚本跳转后，同步惯性滚动的目标位置。
     window.addEventListener("scroll", function () {
-        if (!smoothScrollFrame) {
-            smoothScrollTarget = window.scrollY;
-            smoothScrollCurrent = window.scrollY;
+        if (!heroAnimationFrame) {
+            heroAnimationFrame = window.requestAnimationFrame(updateHeroParallax);
         }
     }, { passive: true });
+
+    updateHeroParallax();
 }
 
 if (savedTheme === "dark") {

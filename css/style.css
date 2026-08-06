@@ -1356,6 +1356,10 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
    Butterfly 风格首页：全屏封面、交错文章流、作者侧栏
    ================================================================ */
 .home-page header {
+    --hero-scale: 1;
+    --hero-shift: 0px;
+    --hero-content-shift: 0px;
+    --hero-content-opacity: 1;
     position: relative;
     display: flex;
     justify-content: center;
@@ -1364,11 +1368,23 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
     min-height: min(78vh, 760px);
     padding: 90px 24px 70px;
     color: #fff;
-    background:
-        linear-gradient(180deg, rgba(8, 15, 29, .28), rgba(8, 15, 29, .7)),
-        url("../images/images.jpg") center 27% / cover no-repeat;
+    overflow: hidden;
+    background: #101827;
     border: 0;
     text-align: center;
+}
+
+.home-page header::before {
+    position: absolute;
+    inset: -5%;
+    z-index: 0;
+    background:
+        linear-gradient(180deg, rgba(8, 15, 29, .2), rgba(8, 15, 29, .68)),
+        url("../images/images.jpg") center 27% / cover no-repeat;
+    content: "";
+    transform: translate3d(0, var(--hero-shift), 0) scale(var(--hero-scale));
+    transform-origin: center center;
+    will-change: transform;
 }
 
 .home-page header::after {
@@ -1376,8 +1392,8 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
     right: 0;
     bottom: 0;
     left: 0;
-    height: 90px;
-    background: linear-gradient(transparent, rgba(8, 15, 29, .25));
+    height: 150px;
+    background: linear-gradient(transparent, var(--vp-bg));
     content: "";
     pointer-events: none;
 }
@@ -1391,6 +1407,9 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
     letter-spacing: .04em;
     text-shadow: 0 4px 24px rgba(0,0,0,.55);
     white-space: normal;
+    opacity: var(--hero-content-opacity);
+    transform: translate3d(0, var(--hero-content-shift), 0);
+    will-change: opacity, transform;
 }
 
 .home-page header h1::before { display: none; }
@@ -1403,6 +1422,9 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
     font-size: clamp(16px, 2.2vw, 22px);
     letter-spacing: .08em;
     text-shadow: 0 2px 12px rgba(0,0,0,.6);
+    opacity: var(--hero-content-opacity);
+    transform: translate3d(0, var(--hero-content-shift), 0);
+    will-change: opacity, transform;
 }
 
 body:not(.home-page) .hero-subtitle { display: none; }
@@ -1454,7 +1476,10 @@ body:not(.home-page) .hero-subtitle { display: none; }
     align-items: start;
     gap: 24px;
     width: min(1180px, calc(100% - 40px));
-    margin-top: 36px;
+    position: relative;
+    z-index: 2;
+    margin-top: -28px;
+    padding-top: 64px;
 }
 
 .home-page #featured { display: none; }
