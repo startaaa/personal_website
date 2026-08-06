@@ -162,6 +162,34 @@ if (postContent) {
         tableOfContents.appendChild(tocList);
         const articleMeta = postContent.querySelector(".article-meta");
         articleMeta.insertAdjacentElement("afterend", tableOfContents);
+
+        // 阅读时同步高亮右侧目录，让长文章更容易判断当前位置。
+        if ("IntersectionObserver" in window) {
+            const tocLinks = Array.from(tocList.querySelectorAll("a"));
+            const headingObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    tocLinks.forEach(function (link) {
+                        const isCurrent = link.getAttribute("href") === "#" + entry.target.id;
+                        link.classList.toggle("active", isCurrent);
+                        if (isCurrent) {
+                            link.setAttribute("aria-current", "location");
+                        } else {
+                            link.removeAttribute("aria-current");
+                        }
+                    });
+                });
+            }, {
+                rootMargin: "-15% 0px -70% 0px"
+            });
+
+            sectionHeadings.forEach(function (heading) {
+                headingObserver.observe(heading);
+            });
+        }
     }
 
     const articleActions = document.createElement("div");
