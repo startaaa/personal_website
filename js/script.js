@@ -1,6 +1,58 @@
 const themeButton = document.querySelector("#theme-button");
 const savedTheme = localStorage.getItem("theme");
 
+// 桌面端鼠标滚轮惯性滚动：缓和滚轮每一格造成的突然跳跃。
+// 触摸设备、缩放操作以及系统要求减少动画时继续使用浏览器原生滚动。
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const canUseSmoothWheel = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (canUseSmoothWheel && !prefersReducedMotion.matches) {
+    let smoothScrollTarget = window.scrollY;
+    let smoothScrollCurrent = window.scrollY;
+    let smoothScrollFrame = 0;
+
+    function limitScrollPosition(value) {
+        return Math.max(0, Math.min(value, document.documentElement.scrollHeight - window.innerHeight));
+    }
+
+    function runSmoothScroll() {
+        smoothScrollCurrent += (smoothScrollTarget - smoothScrollCurrent) * 0.14;
+
+        if (Math.abs(smoothScrollTarget - smoothScrollCurrent) < 0.5) {
+            smoothScrollCurrent = smoothScrollTarget;
+            window.scrollTo(0, smoothScrollCurrent);
+            smoothScrollFrame = 0;
+            return;
+        }
+
+        window.scrollTo(0, smoothScrollCurrent);
+        smoothScrollFrame = window.requestAnimationFrame(runSmoothScroll);
+    }
+
+    window.addEventListener("wheel", function (event) {
+        if (event.ctrlKey || event.metaKey) {
+            return;
+        }
+
+        event.preventDefault();
+        const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? window.innerHeight : 1;
+        smoothScrollTarget = limitScrollPosition(smoothScrollTarget + event.deltaY * unit);
+
+        if (!smoothScrollFrame) {
+            smoothScrollCurrent = window.scrollY;
+            smoothScrollFrame = window.requestAnimationFrame(runSmoothScroll);
+        }
+    }, { passive: false });
+
+    // 滚动条拖动、键盘翻页或脚本跳转后，同步惯性滚动的目标位置。
+    window.addEventListener("scroll", function () {
+        if (!smoothScrollFrame) {
+            smoothScrollTarget = window.scrollY;
+            smoothScrollCurrent = window.scrollY;
+        }
+    }, { passive: true });
+}
+
 if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
     themeButton.textContent = "切换浅色模式";
