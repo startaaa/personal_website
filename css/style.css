@@ -1371,6 +1371,7 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
     background: rgba(8, 15, 29, .28);
     border: 0;
     text-align: center;
+    backdrop-filter: none;
 }
 
 .home-page header::before {
@@ -1497,9 +1498,9 @@ body:not(.home-page) .hero-subtitle { display: none; }
     left: 50%;
     z-index: -1;
     width: min(1240px, calc(100% - 24px));
-    background: color-mix(in srgb, var(--vp-bg) 96%, transparent);
+    background: var(--vp-bg);
     border-radius: 20px 20px 0 0;
-    box-shadow: 0 0 42px rgba(8, 15, 29, .12);
+    box-shadow: none;
     content: "";
     transform: translateX(-50%);
 }
