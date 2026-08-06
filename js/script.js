@@ -1,31 +1,6 @@
 const themeButton = document.querySelector("#theme-button");
 const savedTheme = localStorage.getItem("theme");
 
-// 首页封面视差：保留原生滚动，只让背景随滚动缓慢放大和下移。
-// 使用 requestAnimationFrame 合并高频滚动事件，避免画面抖动。
-const homeHero = document.querySelector(".home-page > header");
-
-if (homeHero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let heroAnimationFrame = 0;
-
-    function updateHeroParallax() {
-        const progress = Math.min(1, Math.max(0, window.scrollY / homeHero.offsetHeight));
-        homeHero.style.setProperty("--hero-scale", (1 + progress * 0.16).toFixed(4));
-        homeHero.style.setProperty("--hero-shift", (progress * 42).toFixed(2) + "px");
-        homeHero.style.setProperty("--hero-content-shift", (progress * 72).toFixed(2) + "px");
-        homeHero.style.setProperty("--hero-content-opacity", Math.max(0, 1 - progress * 1.8).toFixed(3));
-        heroAnimationFrame = 0;
-    }
-
-    window.addEventListener("scroll", function () {
-        if (!heroAnimationFrame) {
-            heroAnimationFrame = window.requestAnimationFrame(updateHeroParallax);
-        }
-    }, { passive: true });
-
-    updateHeroParallax();
-}
-
 if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
     themeButton.textContent = "切换浅色模式";
