@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="IP、子网掩码与网段计算方法">
+    <meta property="og:description" content="从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>IP、子网掩码与网段计算方法</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>IP、子网掩码与网段计算方法</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">IP、子网掩码与网段计算方法</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-07-09">2026年7月9日</time>
+                <span>更新于 2026年7月9日</span>
+                <span>约 4 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。</p>
+
+            <blockquote><p>本文整理自 2026-07-09 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>如何根据ip和子网掩码看出当前ip所在网段</p>
+
+            <h2>定义</h2>
+
+            <p>Ip:设备在网络里的地址</p>
+
+            <p>子网掩码：结合ip可以确定ip所在网段，只有在同一网段下两个ip才可以ping的通。</p>
+
+            <p>如果a在b的网段内，b不在a的网段内，这叫网络视角不一致，如果网关配置正确还可以通信。</p>
+
+            <p>标准ipv4子网掩码必须满足一个规则：二进制里必须是连续的 1，后面接连续的 0</p>
+
+            <p>合法的例子：255.255.0.0</p>
+
+            <p>255.255.128.0</p>
+
+            <p>255.255.192.0</p>
+
+            <p>255.255.224.0</p>
+
+            <p>255.255.240.0</p>
+
+            <p>255.255.248.0</p>
+
+            <p>255.255.252.0</p>
+
+            <p>255.255.254.0</p>
+
+            <p>255.255.255.0</p>
+
+            <p>网关：如果ip想访问自己设定网段之外的ip,需要通过网关传达。</p>
+
+            <p>例：</p>
+
+            <p>Ip=172.17.254.11</p>
+
+            <p>子网掩码=255.255.248.0</p>
+
+            <p>256 - 248 = 8 所以ip第三段按8个一组分段 （小技巧：256 - 第三段 刚好是每组的数量）</p>
+
+            <p>254/8 = 31 ......6   -&gt;   网段起点为31*8 = 248</p>
+
+            <p>可得网段的范围是：172.17.248.1~172.17.255.254 （一般xx.xx.255.255为广播地址）</p>
+
+            <p>172.17.248.0     网络地址，表示整个网段本身</p>
+
+            <p>172.17.255.255   广播地址，表示发给整个网段所有设备</p>
+
+            <h2>知识补充与实践建议</h2>
+            <p>255.255.248.0 等价于 /21，第三段块大小为 8。172.17.254.11 因而属于 172.17.248.0～172.17.255.255，网络地址为 172.17.248.0，广播地址为 172.17.255.255。</p>
+
+            <h2>学习小结</h2>
+            <p>从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-06-25.html">图像位移缓慢漂移：ZNCC 整数坐标偏差分析</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-06-25.html">← 上一篇：图像位移缓慢漂移：ZNCC 整数坐标偏差分析</a>
+                <a href="css-notes.html">下一篇：CSS 入门：让网页更美观 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

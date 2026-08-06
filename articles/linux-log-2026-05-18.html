@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="设备接入基础：TCP 连接、鉴权、心跳与重连">
+    <meta property="og:description" content="梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>设备接入基础：TCP 连接、鉴权、心跳与重连</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>设备接入基础：TCP 连接、鉴权、心跳与重连</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">设备接入基础：TCP 连接、鉴权、心跳与重连</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-05-18">2026年5月18日</time>
+                <span>更新于 2026年5月18日</span>
+                <span>约 3 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。</p>
+
+            <blockquote><p>本文整理自 2026-05-18 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>学习裂隙计和图像式位移计工程管理规范文档，了解工程整体运行逻辑。</p>
+
+            <p>熟悉一些基本概念和语法</p>
+
+            <p>1.TCP连接</p>
+
+            <p>TCP（传输控制协议）是一种面向连接的、可靠的、基于字节流的传输层通信协议。它确保数据包按顺序到达，并且提供错误检测和流量控制功能。</p>
+
+            <p>使用 TCP 可以保证数据传输的可靠性，适用于需要持续双向通信的应用场景。</p>
+
+            <p>2.建联鉴权</p>
+
+            <p>在建立 TCP 连接之后，通常会有一个鉴权过程来验证客户端的身份。这可以通过多种方式实现，例如使用预共享密钥（PSK）、证书认证（如 X.509 证书）、OAuth 等。</p>
+
+            <p>鉴权成功后，客户端才能被允许与云平台进行进一步的数据交换。</p>
+
+            <p>3.保持长连接</p>
+
+            <p>长连接意味着一旦建立连接并完成鉴权，该连接将一直保持打开状态，直到一方主动断开连接或发生异常情况导致连接中断。</p>
+
+            <p>这种模式减少了频繁建立和关闭连接带来的开销，提高了效率，特别适合于需要实时交互的应用场景。</p>
+
+            <h2>实现细节：</h2>
+
+            <p>心跳机制：为了维持长连接的有效性，通常会在客户端和服务器之间定期发送心跳消息，以确认双方仍然在线。</p>
+
+            <p>重连机制：如果因为网络问题或其他原因导致连接断开，客户端应具备自动重连的功能，以便尽快恢复与云平台的通信。</p>
+
+            <h2>知识补充与实践建议</h2>
+            <p>稳定的设备客户端通常设计为未连接、连接中、鉴权中、在线和重连等待几个状态。TCP 保证可靠字节流，但不保留消息边界，应用层仍需设计长度、消息类型、校验和与序列号。</p>
+
+            <h2>学习小结</h2>
+            <p>梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-15.html">← 上一篇：CMake 跨平台工程管理：源码、静态库与动态库</a>
+                <a href="linux-log-2026-05-19.html">下一篇：应变计工程入门与文档命名规范 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

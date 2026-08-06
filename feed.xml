@@ -28,6 +28,13 @@
             <description>理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。</description>
         </item>
         <item>
+            <title>Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-07-27.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-07-27.html</guid>
+            <pubDate>Mon, 27 Jul 2026 00:00:00 GMT</pubDate>
+            <description>记录 nmcli 配置未持久化后的排查过程，并使用 Netplan 配置文件永久设置 IPv4、网关和 DNS。</description>
+        </item>
+        <item>
             <title>我的第一篇博客</title>
             <link>https://startaaa.github.io/personal_website/articles/first-post.html</link>
             <guid>https://startaaa.github.io/personal_website/articles/first-post.html</guid>
@@ -47,6 +54,111 @@
             <guid>https://startaaa.github.io/personal_website/articles/css-notes.html</guid>
             <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
             <description>学习颜色、间距、边框和页面布局等基础知识。</description>
+        </item>
+        <item>
+            <title>IP、子网掩码与网段计算方法</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-07-09.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-07-09.html</guid>
+            <pubDate>Thu, 09 Jul 2026 00:00:00 GMT</pubDate>
+            <description>从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。</description>
+        </item>
+        <item>
+            <title>图像位移缓慢漂移：ZNCC 整数坐标偏差分析</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-25.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-25.html</guid>
+            <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+            <description>分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。</description>
+        </item>
+        <item>
+            <title>补齐旧工程的周期图片上传链路</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-22.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-22.html</guid>
+            <pubDate>Mon, 22 Jun 2026 00:00:00 GMT</pubDate>
+            <description>梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。</description>
+        </item>
+        <item>
+            <title>修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-16.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-16.html</guid>
+            <pubDate>Tue, 16 Jun 2026 00:00:00 GMT</pubDate>
+            <description>排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。</description>
+        </item>
+        <item>
+            <title>TCP 客户端最小流程与设备调试备忘</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-10.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-06-10.html</guid>
+            <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
+            <description>用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。</description>
+        </item>
+        <item>
+            <title>排查 T31 的 ftpget 失败：IP、子网与默认网关</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-29.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-29.html</guid>
+            <pubDate>Fri, 29 May 2026 00:00:00 GMT</pubDate>
+            <description>通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。</description>
+        </item>
+        <item>
+            <title>嵌入式设备文件传输：ftpget 与 ftpput</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-21.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-21.html</guid>
+            <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+            <description>记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。</description>
+        </item>
+        <item>
+            <title>OpenCV 跨平台编译：静态库、安装与交叉工具链</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-20.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-20.html</guid>
+            <pubDate>Wed, 20 May 2026 00:00:00 GMT</pubDate>
+            <description>整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。</description>
+        </item>
+        <item>
+            <title>应变计工程入门与文档命名规范</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-19.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-19.html</guid>
+            <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
+            <description>记录应变计基础认知以及工程文档命名规范的学习重点，为后续阅读设备项目代码做准备。</description>
+        </item>
+        <item>
+            <title>设备接入基础：TCP 连接、鉴权、心跳与重连</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-18.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-18.html</guid>
+            <pubDate>Mon, 18 May 2026 00:00:00 GMT</pubDate>
+            <description>梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。</description>
+        </item>
+        <item>
+            <title>CMake 跨平台工程管理：源码、静态库与动态库</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-15.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-15.html</guid>
+            <pubDate>Fri, 15 May 2026 00:00:00 GMT</pubDate>
+            <description>理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。</description>
+        </item>
+        <item>
+            <title>Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-14.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-14.html</guid>
+            <pubDate>Thu, 14 May 2026 00:00:00 GMT</pubDate>
+            <description>记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。</description>
+        </item>
+        <item>
+            <title>Windows 配置 Mosquitto C 开发环境：VS Code、GCC 与 CMake</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-13.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-13.html</guid>
+            <pubDate>Wed, 13 May 2026 00:00:00 GMT</pubDate>
+            <description>记录在 Windows 中配置 Mosquitto C 工程时遇到的头文件、链接参数和 CMake 生成器问题。</description>
+        </item>
+        <item>
+            <title>Mosquitto MQTT 实战：安装、C API 与局域网监听</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-12.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-12.html</guid>
+            <pubDate>Tue, 12 May 2026 00:00:00 GMT</pubDate>
+            <description>从 Mosquitto 安装和命令行测试出发，梳理 C 客户端 API、链接错误以及局域网监听配置。</description>
+        </item>
+        <item>
+            <title>Linux 命令行基础：权限、包管理、压缩与文本处理</title>
+            <link>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-11.html</link>
+            <guid>https://startaaa.github.io/personal_website/articles/linux-log-2026-05-11.html</guid>
+            <pubDate>Mon, 11 May 2026 00:00:00 GMT</pubDate>
+            <description>整理 chmod、dpkg、udhcpc、压缩工具、Shell 配置以及 grep、wc、watch 等常用 Linux 命令。</description>
         </item>
     </channel>
 </rss>

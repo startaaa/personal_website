@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TCP 客户端最小流程与设备调试备忘">
+    <meta property="og:description" content="用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>TCP 客户端最小流程与设备调试备忘</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>TCP 客户端最小流程与设备调试备忘</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">TCP 客户端最小流程与设备调试备忘</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-06-10">2026年6月10日</time>
+                <span>更新于 2026年6月10日</span>
+                <span>约 3 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。</p>
+
+            <blockquote><p>本文整理自 2026-06-10 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>tcp客户端最小流程：</p>
+
+            <pre><code>socket() → 申请一条「线」
+connect() → 接到平台 47.111.167.79:9020（信息记在内核里）
+send(5) → 发注册包 / 应变 / 图片
+recv(5) → 收平台的 ok / 参数下发
+close(5) → 挂断，fd 作废</code></pre>
+
+            <p>1,恢复默认网络参数使用的是sys_config.json的参数</p>
+
+            <p>2.平台上传的长度变化量是单点位移</p>
+
+            <pre><code>rm app_daemon.sh
+ftpget -u anonymous -p anonymous  172.17.253.54 /system/bin/ybj ybj</code></pre>
+
+            <h2>知识补充与实践建议</h2>
+            <p>send 和 recv 的返回值可能小于期望长度，工程代码应循环收发并处理超时、断开和中断。注册包、应变数据和图片也应使用明确的协议头区分。</p>
+
+            <h2>学习小结</h2>
+            <p>用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-29.html">← 上一篇：排查 T31 的 ftpget 失败：IP、子网与默认网关</a>
+                <a href="linux-log-2026-06-16.html">下一篇：修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

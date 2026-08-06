@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="补齐旧工程的周期图片上传链路">
+    <meta property="og:description" content="梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>补齐旧工程的周期图片上传链路</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>补齐旧工程的周期图片上传链路</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">补齐旧工程的周期图片上传链路</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-06-22">2026年6月22日</time>
+                <span>更新于 2026年6月22日</span>
+                <span>约 2 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。</p>
+
+            <blockquote><p>本文整理自 2026-06-22 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>旧ybj 工程图片上传路径只有1.超阈值（0x02）2.手动触发(0x01) 3.启动触发(0x03)4.更新roi时触发(0x03) ,缺少(0x00)周期上传链路</p>
+
+            <h2>知识补充与实践建议</h2>
+            <p>补充周期链路时，可以沿定时调度、采图、编码、入队、发送和应答逐段检查，同时确认周期任务不会与告警或手动上传争抢缓冲区。</p>
+
+            <h2>学习小结</h2>
+            <p>梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-06-16.html">← 上一篇：修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP</a>
+                <a href="linux-log-2026-06-25.html">下一篇：图像位移缓慢漂移：ZNCC 整数坐标偏差分析 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

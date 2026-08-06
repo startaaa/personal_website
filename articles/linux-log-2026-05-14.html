@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理">
+    <meta property="og:description" content="记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-05-14">2026年5月14日</time>
+                <span>更新于 2026年5月14日</span>
+                <span>约 3 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。</p>
+
+            <blockquote><p>本文整理自 2026-05-14 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>做好眼下的每一步，成功是一个顺其自然的过程！</p>
+
+            <p>尝试在windows上编写mosquitto订阅端代码，这次是纯命令行编译，没有用ide,编译成功！！！！！同时通信成功！！！！</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image17.png" alt="Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>unistd.h是 Unix 系统的标准C库头文件，在 Windows 上原生不支持</p>
+
+            <p>Windows上可用io.h平替</p>
+
+            <h2>知识补充与实践建议</h2>
+            <p>unistd.h 属于 POSIX 接口，Windows 原生环境通常使用 io.h 或 Win32 API。跨平台项目应使用 _WIN32 等宏进行条件编译，把平台差异集中封装。</p>
+
+            <h2>学习小结</h2>
+            <p>记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-13.html">← 上一篇：Windows 配置 Mosquitto C 开发环境：VS Code、GCC 与 CMake</a>
+                <a href="linux-log-2026-05-15.html">下一篇：CMake 跨平台工程管理：源码、静态库与动态库 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

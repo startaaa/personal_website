@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="嵌入式设备文件传输：ftpget 与 ftpput">
+    <meta property="og:description" content="记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>嵌入式设备文件传输：ftpget 与 ftpput</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>嵌入式设备文件传输：ftpget 与 ftpput</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">嵌入式设备文件传输：ftpget 与 ftpput</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-05-21">2026年5月21日</time>
+                <span>更新于 2026年5月21日</span>
+                <span>约 2 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。</p>
+
+            <blockquote><p>本文整理自 2026-05-21 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>Ftpget/Ftpput:(ftp获取/发送：通过mobaxtrem开启FTP服务器中转服务)</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image26.png" alt="嵌入式设备文件传输：ftpget 与 ftpput 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image27.png" alt="嵌入式设备文件传输：ftpget 与 ftpput 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <h2>知识补充与实践建议</h2>
+            <p>传输前应依次确认设备与主机可达、FTP 服务已启动、防火墙允许端口、目录方向正确且拥有写权限。传统 FTP 明文传输凭据，只适合可信局域网临时调试。</p>
+
+            <h2>学习小结</h2>
+            <p>记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-20.html">← 上一篇：OpenCV 跨平台编译：静态库、安装与交叉工具链</a>
+                <a href="linux-log-2026-05-29.html">下一篇：排查 T31 的 ftpget 失败：IP、子网与默认网关 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

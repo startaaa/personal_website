@@ -1,99 +1,380 @@
 [
-  {
-    "slug": "a-chicken-and-egg-situation",
-    "title": "A chicken and egg situation",
-    "description": "chicken-egg",
-    "category": "log",
-    "categoryLabel": "log",
-    "tags": [
-      "log"
-    ],
-    "publishedDate": "2026-08-23",
-    "updatedDate": "2026-08-23",
-    "readingTime": 5,
-    "featured": true
-  },
-  {
-    "slug": "git-deploy-notes",
-    "title": "使用 Git 和 GitHub Pages 发布网站",
-    "description": "认识版本提交、远程推送和 GitHub Pages 自动发布的完整流程。",
-    "category": "git",
-    "categoryLabel": "Git",
-    "tags": [
-      "Git",
-      "GitHub Pages",
-      "部署",
-      "版本管理"
-    ],
-    "publishedDate": "2026-08-03",
-    "updatedDate": "2026-08-03",
-    "readingTime": 4,
-    "featured": true
-  },
-  {
-    "slug": "javascript-notes",
-    "title": "JavaScript 入门：让页面产生交互",
-    "description": "理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。",
-    "category": "javascript",
-    "categoryLabel": "JavaScript",
-    "tags": [
-      "JavaScript",
-      "DOM",
-      "事件",
-      "localStorage"
-    ],
-    "publishedDate": "2026-08-03",
-    "updatedDate": "2026-08-03",
-    "readingTime": 4,
-    "featured": true
-  },
-  {
-    "slug": "first-post",
-    "title": "我的第一篇博客",
-    "description": "记录我从零开始学习网站开发的过程。",
-    "category": "html",
-    "categoryLabel": "HTML",
-    "tags": [
-      "入门",
-      "网站",
-      "HTML"
-    ],
-    "publishedDate": "2026-07-17",
-    "updatedDate": "2026-08-03",
-    "readingTime": 2,
-    "featured": false
-  },
-  {
-    "slug": "html-notes",
-    "title": "HTML 基础学习笔记",
-    "description": "认识 HTML 常用标签，并理解网页的基本结构。",
-    "category": "html",
-    "categoryLabel": "HTML",
-    "tags": [
-      "HTML",
-      "语义化",
-      "标签"
-    ],
-    "publishedDate": "2026-07-16",
-    "updatedDate": "2026-08-03",
-    "readingTime": 3,
-    "featured": false
-  },
-  {
-    "slug": "css-notes",
-    "title": "CSS 入门：让网页更美观",
-    "description": "学习颜色、间距、边框和页面布局等基础知识。",
-    "category": "css",
-    "categoryLabel": "CSS",
-    "tags": [
-      "CSS",
-      "样式",
-      "盒模型",
-      "响应式"
-    ],
-    "publishedDate": "2026-07-15",
-    "updatedDate": "2026-08-03",
-    "readingTime": 3,
-    "featured": false
-  }
+    {
+        "slug":  "a-chicken-and-egg-situation",
+        "title":  "A chicken and egg situation",
+        "description":  "chicken-egg",
+        "category":  "log",
+        "categoryLabel":  "log",
+        "tags":  [
+                     "log"
+                 ],
+        "publishedDate":  "2026-08-23",
+        "updatedDate":  "2026-08-23",
+        "readingTime":  5,
+        "featured":  true
+    },
+    {
+        "slug":  "git-deploy-notes",
+        "title":  "使用 Git 和 GitHub Pages 发布网站",
+        "description":  "认识版本提交、远程推送和 GitHub Pages 自动发布的完整流程。",
+        "category":  "git",
+        "categoryLabel":  "Git",
+        "tags":  [
+                     "Git",
+                     "GitHub Pages",
+                     "部署",
+                     "版本管理"
+                 ],
+        "publishedDate":  "2026-08-03",
+        "updatedDate":  "2026-08-03",
+        "readingTime":  4,
+        "featured":  true
+    },
+    {
+        "slug":  "javascript-notes",
+        "title":  "JavaScript 入门：让页面产生交互",
+        "description":  "理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。",
+        "category":  "javascript",
+        "categoryLabel":  "JavaScript",
+        "tags":  [
+                     "JavaScript",
+                     "DOM",
+                     "事件",
+                     "localStorage"
+                 ],
+        "publishedDate":  "2026-08-03",
+        "updatedDate":  "2026-08-03",
+        "readingTime":  4,
+        "featured":  true
+    },
+    {
+        "slug":  "linux-log-2026-07-27",
+        "title":  "Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan",
+        "description":  "记录 nmcli 配置未持久化后的排查过程，并使用 Netplan 配置文件永久设置 IPv4、网关和 DNS。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "Ubuntu",
+                     "Netplan",
+                     "nmcli",
+                     "静态IP",
+                     "网络配置"
+                 ],
+        "publishedDate":  "2026-07-27",
+        "updatedDate":  "2026-07-27",
+        "readingTime":  3,
+        "featured":  false
+    },
+    {
+        "slug":  "first-post",
+        "title":  "我的第一篇博客",
+        "description":  "记录我从零开始学习网站开发的过程。",
+        "category":  "html",
+        "categoryLabel":  "HTML",
+        "tags":  [
+                     "入门",
+                     "网站",
+                     "HTML"
+                 ],
+        "publishedDate":  "2026-07-17",
+        "updatedDate":  "2026-08-03",
+        "readingTime":  2,
+        "featured":  false
+    },
+    {
+        "slug":  "html-notes",
+        "title":  "HTML 基础学习笔记",
+        "description":  "认识 HTML 常用标签，并理解网页的基本结构。",
+        "category":  "html",
+        "categoryLabel":  "HTML",
+        "tags":  [
+                     "HTML",
+                     "语义化",
+                     "标签"
+                 ],
+        "publishedDate":  "2026-07-16",
+        "updatedDate":  "2026-08-03",
+        "readingTime":  3,
+        "featured":  false
+    },
+    {
+        "slug":  "css-notes",
+        "title":  "CSS 入门：让网页更美观",
+        "description":  "学习颜色、间距、边框和页面布局等基础知识。",
+        "category":  "css",
+        "categoryLabel":  "CSS",
+        "tags":  [
+                     "CSS",
+                     "样式",
+                     "盒模型",
+                     "响应式"
+                 ],
+        "publishedDate":  "2026-07-15",
+        "updatedDate":  "2026-08-03",
+        "readingTime":  3,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-07-09",
+        "title":  "IP、子网掩码与网段计算方法",
+        "description":  "从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "网络",
+                     "IPv4",
+                     "子网掩码",
+                     "网关",
+                     "网段计算"
+                 ],
+        "publishedDate":  "2026-07-09",
+        "updatedDate":  "2026-07-09",
+        "readingTime":  4,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-06-25",
+        "title":  "图像位移缓慢漂移：ZNCC 整数坐标偏差分析",
+        "description":  "分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "图像处理",
+                     "ZNCC",
+                     "SVD",
+                     "位移测量",
+                     "算法排错"
+                 ],
+        "publishedDate":  "2026-06-25",
+        "updatedDate":  "2026-06-25",
+        "readingTime":  5,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-06-22",
+        "title":  "补齐旧工程的周期图片上传链路",
+        "description":  "梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "嵌入式",
+                     "图片上传",
+                     "工程分析"
+                 ],
+        "publishedDate":  "2026-06-22",
+        "updatedDate":  "2026-06-22",
+        "readingTime":  2,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-06-16",
+        "title":  "修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP",
+        "description":  "排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "Ubuntu",
+                     "IPv4",
+                     "DHCP",
+                     "ens33",
+                     "网络排错"
+                 ],
+        "publishedDate":  "2026-06-16",
+        "updatedDate":  "2026-06-16",
+        "readingTime":  2,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-06-10",
+        "title":  "TCP 客户端最小流程与设备调试备忘",
+        "description":  "用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "TCP",
+                     "Socket",
+                     "嵌入式",
+                     "调试"
+                 ],
+        "publishedDate":  "2026-06-10",
+        "updatedDate":  "2026-06-10",
+        "readingTime":  3,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-29",
+        "title":  "排查 T31 的 ftpget 失败：IP、子网与默认网关",
+        "description":  "通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "T31",
+                     "FTP",
+                     "网络排错",
+                     "子网",
+                     "网关"
+                 ],
+        "publishedDate":  "2026-05-29",
+        "updatedDate":  "2026-05-29",
+        "readingTime":  4,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-21",
+        "title":  "嵌入式设备文件传输：ftpget 与 ftpput",
+        "description":  "记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "FTP",
+                     "嵌入式",
+                     "ftpget",
+                     "ftpput"
+                 ],
+        "publishedDate":  "2026-05-21",
+        "updatedDate":  "2026-05-21",
+        "readingTime":  2,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-20",
+        "title":  "OpenCV 跨平台编译：静态库、安装与交叉工具链",
+        "description":  "整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "OpenCV",
+                     "CMake",
+                     "交叉编译",
+                     "静态库",
+                     "Linux"
+                 ],
+        "publishedDate":  "2026-05-20",
+        "updatedDate":  "2026-05-20",
+        "readingTime":  5,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-19",
+        "title":  "应变计工程入门与文档命名规范",
+        "description":  "记录应变计基础认知以及工程文档命名规范的学习重点，为后续阅读设备项目代码做准备。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "应变计",
+                     "工程规范",
+                     "学习日志"
+                 ],
+        "publishedDate":  "2026-05-19",
+        "updatedDate":  "2026-05-19",
+        "readingTime":  2,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-18",
+        "title":  "设备接入基础：TCP 连接、鉴权、心跳与重连",
+        "description":  "梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "TCP",
+                     "物联网",
+                     "鉴权",
+                     "心跳",
+                     "重连"
+                 ],
+        "publishedDate":  "2026-05-18",
+        "updatedDate":  "2026-05-18",
+        "readingTime":  3,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-15",
+        "title":  "CMake 跨平台工程管理：源码、静态库与动态库",
+        "description":  "理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "CMake",
+                     "C语言",
+                     "静态库",
+                     "动态库",
+                     "跨平台"
+                 ],
+        "publishedDate":  "2026-05-15",
+        "updatedDate":  "2026-05-15",
+        "readingTime":  4,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-14",
+        "title":  "Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理",
+        "description":  "记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "Windows",
+                     "Mosquitto",
+                     "C语言",
+                     "跨平台"
+                 ],
+        "publishedDate":  "2026-05-14",
+        "updatedDate":  "2026-05-14",
+        "readingTime":  3,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-13",
+        "title":  "Windows 配置 Mosquitto C 开发环境：VS Code、GCC 与 CMake",
+        "description":  "记录在 Windows 中配置 Mosquitto C 工程时遇到的头文件、链接参数和 CMake 生成器问题。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "Windows",
+                     "Mosquitto",
+                     "VS Code",
+                     "GCC",
+                     "CMake"
+                 ],
+        "publishedDate":  "2026-05-13",
+        "updatedDate":  "2026-05-13",
+        "readingTime":  7,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-12",
+        "title":  "Mosquitto MQTT 实战：安装、C API 与局域网监听",
+        "description":  "从 Mosquitto 安装和命令行测试出发，梳理 C 客户端 API、链接错误以及局域网监听配置。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "Linux",
+                     "MQTT",
+                     "Mosquitto",
+                     "C语言",
+                     "网络"
+                 ],
+        "publishedDate":  "2026-05-12",
+        "updatedDate":  "2026-05-12",
+        "readingTime":  10,
+        "featured":  false
+    },
+    {
+        "slug":  "linux-log-2026-05-11",
+        "title":  "Linux 命令行基础：权限、包管理、压缩与文本处理",
+        "description":  "整理 chmod、dpkg、udhcpc、压缩工具、Shell 配置以及 grep、wc、watch 等常用 Linux 命令。",
+        "category":  "linux",
+        "categoryLabel":  "Linux",
+        "tags":  [
+                     "Linux",
+                     "命令行",
+                     "权限",
+                     "软件包",
+                     "文本处理"
+                 ],
+        "publishedDate":  "2026-05-11",
+        "updatedDate":  "2026-05-11",
+        "readingTime":  8,
+        "featured":  false
+    }
 ]

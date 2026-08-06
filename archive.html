@@ -13,7 +13,7 @@
     <title>文章归档｜我的个人博客</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="feed.xml">
-    <link rel="stylesheet" href="css/style.css?v=20260806-4">
+    <link rel="stylesheet" href="css/style.css?v=20260806-5">
 </head>
 
 <body>
@@ -43,12 +43,13 @@
                 <button type="button" data-filter="log" aria-pressed="false">log</button>
                 <button type="button" data-filter="git" aria-pressed="false">Git</button>
                 <button type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                <button type="button" data-filter="linux" aria-pressed="false">Linux</button>
                 <button type="button" data-filter="html" aria-pressed="false">HTML</button>
                 <button type="button" data-filter="css" aria-pressed="false">CSS</button>
                 <!-- FILTERS_END -->
             </div>
             <div class="result-summary">
-                <span id="result-count">共 6 篇文章</span>
+                <span id="result-count">共 22 篇文章</span>
                 <button id="clear-filters" type="button">清空搜索与筛选</button>
             </div>
 
@@ -78,6 +79,14 @@
                         <p>理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。</p>
                     </div>
                 </li>
+                <li data-category="linux" data-tags="Ubuntu Netplan nmcli 静态IP 网络配置">
+                    <time datetime="2026-07-27">2026年7月27日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                        <p>记录 nmcli 配置未持久化后的排查过程，并使用 Netplan 配置文件永久设置 IPv4、网关和 DNS。</p>
+                    </div>
+                </li>
                 <li data-category="html" data-tags="入门 网站 HTML">
                     <time datetime="2026-07-17">2026年7月17日</time>
                     <div>
@@ -100,6 +109,126 @@
                         <span class="article-tag">CSS</span>
                         <a href="articles/css-notes.html">CSS 入门：让网页更美观</a>
                         <p>学习颜色、间距、边框和页面布局等基础知识。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="网络 IPv4 子网掩码 网关 网段计算">
+                    <time datetime="2026-07-09">2026年7月9日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+                        <p>从 IP、子网掩码和网关的定义出发，用 172.17.254.11/21 演示网络地址、可用地址与广播地址计算。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="图像处理 ZNCC SVD 位移测量 算法排错">
+                    <time datetime="2026-06-25">2026年6月25日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-06-25.html">图像位移缓慢漂移：ZNCC 整数坐标偏差分析</a>
+                        <p>分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="嵌入式 图片上传 工程分析">
+                    <time datetime="2026-06-22">2026年6月22日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-06-22.html">补齐旧工程的周期图片上传链路</a>
+                        <p>梳理旧 ybj 工程已有的图片触发类型，并定位缺失的周期上传链路。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="Ubuntu IPv4 DHCP ens33 网络排错">
+                    <time datetime="2026-06-16">2026年6月16日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-06-16.html">修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP</a>
+                        <p>排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="TCP Socket 嵌入式 调试">
+                    <time datetime="2026-06-10">2026年6月10日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-06-10.html">TCP 客户端最小流程与设备调试备忘</a>
+                        <p>用 socket、connect、send、recv 和 close 串起 TCP 客户端最小流程，并记录设备调试常用操作。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="T31 FTP 网络排错 子网 网关">
+                    <time datetime="2026-05-29">2026年5月29日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-29.html">排查 T31 的 ftpget 失败：IP、子网与默认网关</a>
+                        <p>通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="FTP 嵌入式 ftpget ftpput">
+                    <time datetime="2026-05-21">2026年5月21日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-21.html">嵌入式设备文件传输：ftpget 与 ftpput</a>
+                        <p>记录通过 MobaXterm FTP 服务在主机与嵌入式设备之间使用 ftpget、ftpput 传输文件的方法。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="OpenCV CMake 交叉编译 静态库 Linux">
+                    <time datetime="2026-05-20">2026年5月20日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-20.html">OpenCV 跨平台编译：静态库、安装与交叉工具链</a>
+                        <p>整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="应变计 工程规范 学习日志">
+                    <time datetime="2026-05-19">2026年5月19日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-19.html">应变计工程入门与文档命名规范</a>
+                        <p>记录应变计基础认知以及工程文档命名规范的学习重点，为后续阅读设备项目代码做准备。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="TCP 物联网 鉴权 心跳 重连">
+                    <time datetime="2026-05-18">2026年5月18日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-18.html">设备接入基础：TCP 连接、鉴权、心跳与重连</a>
+                        <p>梳理设备连接云平台时的 TCP 建联、身份鉴权、长连接、心跳检测和断线重连机制。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="CMake C语言 静态库 动态库 跨平台">
+                    <time datetime="2026-05-15">2026年5月15日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-15.html">CMake 跨平台工程管理：源码、静态库与动态库</a>
+                        <p>理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="Windows Mosquitto C语言 跨平台">
+                    <time datetime="2026-05-14">2026年5月14日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-14.html">Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理</a>
+                        <p>记录脱离 IDE 编译 Mosquitto 订阅端并成功通信的过程，以及 unistd.h 在 Windows 中的替代方案。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="Windows Mosquitto VS Code GCC CMake">
+                    <time datetime="2026-05-13">2026年5月13日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-13.html">Windows 配置 Mosquitto C 开发环境：VS Code、GCC 与 CMake</a>
+                        <p>记录在 Windows 中配置 Mosquitto C 工程时遇到的头文件、链接参数和 CMake 生成器问题。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="Linux MQTT Mosquitto C语言 网络">
+                    <time datetime="2026-05-12">2026年5月12日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-12.html">Mosquitto MQTT 实战：安装、C API 与局域网监听</a>
+                        <p>从 Mosquitto 安装和命令行测试出发，梳理 C 客户端 API、链接错误以及局域网监听配置。</p>
+                    </div>
+                </li>
+                <li data-category="linux" data-tags="Linux 命令行 权限 软件包 文本处理">
+                    <time datetime="2026-05-11">2026年5月11日</time>
+                    <div>
+                        <span class="article-tag">Linux</span>
+                        <a href="articles/linux-log-2026-05-11.html">Linux 命令行基础：权限、包管理、压缩与文本处理</a>
+                        <p>整理 chmod、dpkg、udhcpc、压缩工具、Shell 配置以及 grep、wc、watch 等常用 Linux 命令。</p>
                     </div>
                 </li>
                 <!-- ARCHIVE_END -->

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="排查 T31 的 ftpget 失败：IP、子网与默认网关">
+    <meta property="og:description" content="通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>排查 T31 的 ftpget 失败：IP、子网与默认网关</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>排查 T31 的 ftpget 失败：IP、子网与默认网关</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">排查 T31 的 ftpget 失败：IP、子网与默认网关</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-05-29">2026年5月29日</time>
+                <span>更新于 2026年5月29日</span>
+                <span>约 4 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。</p>
+
+            <blockquote><p>本文整理自 2026-05-29 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>Q；我的t31无法通过ftpget从主机获取文件</p>
+
+            <p>要使用ftp首先要保证t31和主机的ip在同一局域网下且有相同的网段。</p>
+
+            <p>首先检查t31的ip，可以看到主网口eth0未被分配ip地址。</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image23.png" alt="排查 T31 的 ftpget 失败：IP、子网与默认网关 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>再检查当前主机的ip,为t31分配ip做准备。</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image24.png" alt="排查 T31 的 ftpget 失败：IP、子网与默认网关 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>之后为t31 的主网口分配一个ip和设置子网掩码，添加默认网关，</p>
+
+            <pre><code>ifconfig eth0 172.17.215.101 netmask 255.255.255.0
+route add default gw 172.17.215.1</code></pre>
+
+            <p>这样他们的网段就一样了 就可以通过局域网通信了</p>
+
+            <p>有兴趣可以了解一下路由表</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image25.png" alt="排查 T31 的 ftpget 失败：IP、子网与默认网关 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <h2>知识补充与实践建议</h2>
+            <p>网络排查应按网卡状态、IP 与掩码、路由、服务端口的顺序进行。同网段通信通常不经过默认网关；跨网段访问才必须依赖正确网关和路由。</p>
+
+            <h2>学习小结</h2>
+            <p>通过检查 eth0、分配同网段 IP 并添加默认网关，解决 T31 无法从主机获取文件的问题。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-21.html">← 上一篇：嵌入式设备文件传输：ftpget 与 ftpput</a>
+                <a href="linux-log-2026-06-10.html">下一篇：TCP 客户端最小流程与设备调试备忘 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

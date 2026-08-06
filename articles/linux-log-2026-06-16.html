@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP">
+    <meta property="og:description" content="排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-06-16">2026年6月16日</time>
+                <span>更新于 2026年6月16日</span>
+                <span>约 2 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。</p>
+
+            <blockquote><p>本文整理自 2026-06-16 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>发现虚拟机ip 地址丢失，并且网络接口也丢失</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image28.png" alt="修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>执行  sudo ip link set ens33 up，激活ens33网络接口，只有ipv6 没有ipv4</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image29.png" alt="修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>执行 sudo dhclient ens33 强行获取 ipv4</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image30.png" alt="修复 Ubuntu 虚拟机 IPv4 丢失：激活网卡与 DHCP 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <h2>知识补充与实践建议</h2>
+            <p>ip link 与 dhclient 适合临时恢复 DHCP 网络。如果重启后 IPv4 再次丢失，还应检查 Netplan、NetworkManager、虚拟机网络模式与 DHCP 服务。</p>
+
+            <h2>学习小结</h2>
+            <p>排查 ens33 网络接口异常，通过 ip link 激活网卡并使用 dhclient 重新获取 IPv4 地址。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-06-10.html">← 上一篇：TCP 客户端最小流程与设备调试备忘</a>
+                <a href="linux-log-2026-06-22.html">下一篇：补齐旧工程的周期图片上传链路 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

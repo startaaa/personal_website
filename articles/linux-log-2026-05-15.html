@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CMake 跨平台工程管理：源码、静态库与动态库">
+    <meta property="og:description" content="理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>CMake 跨平台工程管理：源码、静态库与动态库</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>CMake 跨平台工程管理：源码、静态库与动态库</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">CMake 跨平台工程管理：源码、静态库与动态库</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-05-15">2026年5月15日</time>
+                <span>更新于 2026年5月15日</span>
+                <span>约 4 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。</p>
+
+            <blockquote><p>本文整理自 2026-05-15 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <h2>Cmake在不同系统下的工程管理</h2>
+
+            <p>先描述现存问题：当写C工程的时候不可避免的会自己建库（aaa.c  aaa.h）或者引入三方库（这里三方库的提供方式有三种：1、源码 2、静态库 3、动态库）。当库过多且类型乱时cmake的优势就体现出来了。</p>
+
+            <p>先明白库的分类（怎么区分源码 动态库 静态库）</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image18.png" alt="CMake 跨平台工程管理：源码、静态库与动态库 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>注：注意windows下静态库格式和动态库的导入库格式一样，注意区分</p>
+
+            <p>无论动态库还是静态库，都是已经预编译好的库。</p>
+
+            <p>静态库: 链接时，其代码直接复制到最终可执行文件中。</p>
+
+            <p>动态库 (Linux):预编译好的库。链接时，链接器直接链接.so文件，并将.so的名称记录在可执行文件中。运行时，操作系统加载器根据记录加载.so。</p>
+
+            <p>动态库 (Windows):预编译好的库（.dll）。链接时，必须链接一个导入库（.lib），这个.lib包含符号信息。可执行文件中记录的是.dll的名称。运行时，Windows 加载器根据记录加载.dll。</p>
+
+            <p>同目录下放了一个“CMakeList.txt-范例”可以作为配置cmake工程的范例 适用于任意平台。</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image19.png" alt="CMake 跨平台工程管理：源码、静态库与动态库 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <h2>知识补充与实践建议</h2>
+            <p>源码便于调试和跨平台重编译；静态库部署简单但会增大可执行文件；动态库便于共享和升级，但运行环境必须能找到正确版本。Windows 的 .lib 还可能只是 DLL 的导入库，不能只按扩展名判断。</p>
+
+            <h2>学习小结</h2>
+            <p>理解源码、静态库和动态库的区别，以及 Linux 与 Windows 在链接和运行阶段的差异。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-14.html">← 上一篇：Windows 命令行编译 Mosquitto 订阅端：跨平台头文件处理</a>
+                <a href="linux-log-2026-05-18.html">下一篇：设备接入基础：TCP 连接、鉴权、心跳与重连 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

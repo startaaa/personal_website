@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="图像位移缓慢漂移：ZNCC 整数坐标偏差分析">
+    <meta property="og:description" content="分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>图像位移缓慢漂移：ZNCC 整数坐标偏差分析</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>图像位移缓慢漂移：ZNCC 整数坐标偏差分析</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">图像位移缓慢漂移：ZNCC 整数坐标偏差分析</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-06-25">2026年6月25日</time>
+                <span>更新于 2026年6月25日</span>
+                <span>约 5 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。</p>
+
+            <blockquote><p>本文整理自 2026-06-25 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>针对一直存在的周期缓慢下降的问题：</p>
+
+            <h2>原因：</h2>
+
+            <p>将候选位置强制转换为整数，用于提取图像块。这意味着：</p>
+
+            <ul>
+                <li>- 当 cand.y=235.00 时， roi_y=235 - templ.rows/2 （整数对齐）</li>
+                <li>- 当 cand.y=234.01 时， roi_y=234 - templ.rows/2 （因为 static_cast&lt;int&gt;(234.01) = 234 ）</li>
+            </ul>
+
+            <p>问题根源：图像块提取基于整数坐标，导致整数位置的 ZNCC 分数更高</p>
+
+            <p>当起始位置为整数时：</p>
+
+            <ul>
+                <li>- 搜索网格覆盖整数位置（如 y=235.00）</li>
+                <li>- 图像块提取与模板对齐更好</li>
+                <li>- ZNCC 分数更高</li>
+            </ul>
+
+            <p>当起始位置为小数时：</p>
+
+            <ul>
+                <li>- 搜索网格覆盖小数位置（如 y=234.01）</li>
+                <li>- 图像块提取与模板对齐较差（因为强制转换为整数）</li>
+                <li>- ZNCC 分数较低</li>
+            </ul>
+
+            <p>这是一个 系统性偏差 ：整数位置的图像块提取与模板对齐更好，导致 ZNCC 分数更高。</p>
+
+            <p>ZNCC粗搜迭代导致了，粗搜也会遍历到当前中心的相邻点，当相邻点的zncc分数更高时，此时跟踪点偏移一个像素。（更本质的问题是：为什么相邻点的分数会更高）</p>
+
+            <p>图像不动时，Svd曲面拟合本身可以拟合出0.44个像素左右</p>
+
+            <p>平坦峰（最高分和次高分差值小于某一阈值），更相信SAD（对光照太敏感）</p>
+
+            <h2>知识补充与实践建议</h2>
+            <p>浮点候选坐标不应直接截断为整数，可使用双线性插值或 OpenCV 的 getRectSubPix 提取亚像素图像块。粗搜索定位整数峰值后，再做局部亚像素拟合通常更稳定。</p>
+
+            <h2>学习小结</h2>
+            <p>分析候选位置整数化导致的 ZNCC 系统性偏差，以及粗搜索、SVD 拟合和 SAD 策略之间的关系。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-06-22.html">← 上一篇：补齐旧工程的周期图片上传链路</a>
+                <a href="linux-log-2026-07-09.html">下一篇：IP、子网掩码与网段计算方法 →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenCV 跨平台编译：静态库、安装与交叉工具链">
+    <meta property="og:description" content="整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。">
+    <meta property="og:url" content="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <link rel="canonical" href="https://startaaa.github.io/personal_website/articles/css-notes.html">
+    <title>OpenCV 跨平台编译：静态库、安装与交叉工具链</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="牛石雷的个人博客 RSS" href="../feed.xml">
+    <link rel="stylesheet" href="../css/style.css?v=20260806-5">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header>
+        <h1>OpenCV 跨平台编译：静态库、安装与交叉工具链</h1>
+        <nav>
+            <a href="../index.html">首页</a>
+            <a href="../archive.html">文章归档</a>
+            <a href="../about.html">关于我</a>
+        </nav>
+        <button id="theme-button" type="button">切换深色模式</button>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+            <a href="../archive.html">文章归档</a><span aria-hidden="true">/</span>
+            <span aria-current="page">OpenCV 跨平台编译：静态库、安装与交叉工具链</span>
+        </nav>
+        <article class="post-content">
+            <div class="article-meta">
+                <span class="article-tag">Linux</span>
+                <time datetime="2026-05-20">2026年5月20日</time>
+                <span>更新于 2026年5月20日</span>
+                <span>约 5 分钟阅读</span>
+            </div>
+            <!-- ARTICLE_BODY_START -->
+            <p class="post-lead">整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。</p>
+
+            <blockquote><p>本文整理自 2026-05-20 的原始学习日志。内容经过分段、纠错和结构化，截图保留为当时的操作记录。</p></blockquote>
+
+            <p>Opencv：</p>
+
+            <p>Windows（准确来讲是所有x86_64架构系统）上如果需要opencv的某个版本的动/静态库文件，可从官网（www.opencv.com）下载对应源码包,源码包自带cmakelist.txt ,执行且配置相关参数可以帮你生成所需的动态库或静态库文件文件包</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image20.png" alt="OpenCV 跨平台编译：静态库、安装与交叉工具链 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>此为linux下的编译静态库的方式</p>
+
+            <p>后面：sudo make install 可以将静态库移动到系统库目录/usr/local/lib下  静态库头文件移动到/usr/local/include下，便于管理。</p>
+
+            <p>make install：将程序安装至系统中。如果原始码编译无误，且执行结果正确，便可以把程序安装至系统预设的可执行文件存放路径。</p>
+
+            <p>make DESTDIR=~/store/opencv-mips install：将程序安装至指定目录中。如果原始码编译无误，且执行结果正确，便可以把程序安装至用户指定路径。</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image21.png" alt="OpenCV 跨平台编译：静态库、安装与交叉工具链 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>以上为部分cmake编译参数（动静态库指定，生成例子等）</p>
+
+            <p>事实上，其他架构（如mips,arm）都可以通过官方源码包提供的cmaklist.txt编译成你所需的动/静态库。</p>
+
+            <figure class="log-figure">
+                <img src="../images/linux-logs/image22.png" alt="OpenCV 跨平台编译：静态库、安装与交叉工具链 操作截图" loading="lazy">
+                <figcaption>原始学习日志截图</figcaption>
+            </figure>
+
+            <p>上图中第二段（8~13行）为使用临时设置交叉编译工具链路径</p>
+
+            <p>第三段（16~23行）为cmake编译cmakelist.txt</p>
+
+            <h2>知识补充与实践建议</h2>
+            <p>推荐采用独立 build 目录，并用 CMake toolchain 文件声明目标系统、交叉编译器和依赖库根目录。这样可以避免交叉编译时误链接主机上的 x86 库。</p>
+
+            <h2>学习小结</h2>
+            <p>整理 OpenCV 在 x86、MIPS 和 ARM 平台上的源码编译、静态库安装和交叉编译配置。</p>            <!-- ARTICLE_BODY_END -->
+
+            <aside class="related-posts" aria-labelledby="related-title">
+                <h2 id="related-title">继续阅读</h2>
+                <a href="linux-log-2026-07-27.html">Ubuntu 22.04 永久配置静态 IPv4：从 nmcli 到 Netplan</a>
+                <a href="linux-log-2026-07-09.html">IP、子网掩码与网段计算方法</a>
+            </aside>
+
+            <nav class="post-navigation" aria-label="文章翻页">
+                <a href="linux-log-2026-05-19.html">← 上一篇：应变计工程入门与文档命名规范</a>
+                <a href="linux-log-2026-05-21.html">下一篇：嵌入式设备文件传输：ftpget 与 ftpput →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© <span class="current-year">2026</span> 牛石雷的个人博客</p>
+        <p class="footer-note">使用 HTML、CSS 和 JavaScript 构建</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

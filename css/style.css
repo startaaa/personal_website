@@ -409,6 +409,34 @@ article a:hover {
     border-left: 4px solid #94a3b8;
 }
 
+.post-lead {
+    color: var(--vp-text-2);
+    font-size: 1.08em;
+}
+
+.log-figure {
+    margin: 28px 0;
+}
+
+.log-figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    background: var(--vp-bg-soft);
+    border: 1px solid var(--vp-divider);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .1);
+}
+
+.log-figure figcaption {
+    margin-top: 8px;
+    color: var(--vp-text-3);
+    font-size: 13px;
+    text-align: center;
+}
+
 .post-content blockquote p {
     margin: 0;
 }
