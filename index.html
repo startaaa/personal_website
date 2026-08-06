@@ -16,10 +16,12 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="home-page">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <header>
         <h1>我的个人博客</h1>
+
+        <p class="hero-subtitle">即使再小的帆，也能驶向自己的远方</p>
 
         <nav>
             <a class="current" href="index.html" aria-current="page">首页</a>
@@ -54,6 +56,18 @@
                     <strong>持续更新</strong>
                     <span>博客状态</span>
                 </div>
+            </div>
+
+            <div class="sidebar-card sidebar-announcement">
+                <h3>📣 公告</h3>
+                <p>记录学习，分享思考，保持好奇，持续更新。</p>
+            </div>
+
+            <div class="sidebar-card sidebar-latest">
+                <h3>🕘 最新文章</h3>
+                <a href="articles/a-chicken-and-egg-situation.html"><strong>A chicken and egg situation</strong><time>2026-08-23</time></a>
+                <a href="articles/git-deploy-notes.html"><strong>使用 Git 和 GitHub Pages 发布网站</strong><time>2026-08-03</time></a>
+                <a href="articles/javascript-notes.html"><strong>JavaScript 入门：让页面产生交互</strong><time>2026-08-03</time></a>
             </div>
         </section>
 
@@ -105,69 +119,99 @@
             </div>
             <!-- ARTICLES_START -->
             <article data-category="log" data-tags="log">
-                <h3>A chicken and egg situation</h3>
-                <div class="article-meta">
-                    <span class="article-tag">log</span>
-                    <time datetime="2026-08-23">2026年8月23日</time>
-                    <span>约 5 分钟阅读</span>
+                <div class="post-cover post-cover-log" aria-hidden="true">
+                    <span>log</span>
                 </div>
-                <p>chicken-egg</p>
-                <a href="articles/a-chicken-and-egg-situation.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/a-chicken-and-egg-situation.html">A chicken and egg situation</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">log</span>
+                        <time datetime="2026-08-23">2026年8月23日</time>
+                        <span>约 5 分钟阅读</span>
+                    </div>
+                    <p>chicken-egg</p>
+                    <a class="read-more" href="articles/a-chicken-and-egg-situation.html">阅读全文 →</a>
+                </div>
             </article>
 
             <article data-category="git" data-tags="Git GitHub Pages 部署 版本管理">
-                <h3>使用 Git 和 GitHub Pages 发布网站</h3>
-                <div class="article-meta">
-                    <span class="article-tag">Git</span>
-                    <time datetime="2026-08-03">2026年8月3日</time>
-                    <span>约 4 分钟阅读</span>
+                <div class="post-cover post-cover-git" aria-hidden="true">
+                    <span>Git</span>
                 </div>
-                <p>认识版本提交、远程推送和 GitHub Pages 自动发布的完整流程。</p>
-                <a href="articles/git-deploy-notes.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/git-deploy-notes.html">使用 Git 和 GitHub Pages 发布网站</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">Git</span>
+                        <time datetime="2026-08-03">2026年8月3日</time>
+                        <span>约 4 分钟阅读</span>
+                    </div>
+                    <p>认识版本提交、远程推送和 GitHub Pages 自动发布的完整流程。</p>
+                    <a class="read-more" href="articles/git-deploy-notes.html">阅读全文 →</a>
+                </div>
             </article>
 
             <article data-category="javascript" data-tags="JavaScript DOM 事件 localStorage">
-                <h3>JavaScript 入门：让页面产生交互</h3>
-                <div class="article-meta">
-                    <span class="article-tag">JavaScript</span>
-                    <time datetime="2026-08-03">2026年8月3日</time>
-                    <span>约 4 分钟阅读</span>
+                <div class="post-cover post-cover-javascript" aria-hidden="true">
+                    <span>JavaScript</span>
                 </div>
-                <p>理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。</p>
-                <a href="articles/javascript-notes.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/javascript-notes.html">JavaScript 入门：让页面产生交互</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">JavaScript</span>
+                        <time datetime="2026-08-03">2026年8月3日</time>
+                        <span>约 4 分钟阅读</span>
+                    </div>
+                    <p>理解 DOM、事件监听和本地存储如何让静态页面响应用户操作。</p>
+                    <a class="read-more" href="articles/javascript-notes.html">阅读全文 →</a>
+                </div>
             </article>
 
             <article data-category="html" data-tags="入门 网站 HTML">
-                <h3>我的第一篇博客</h3>
-                <div class="article-meta">
-                    <span class="article-tag">HTML</span>
-                    <time datetime="2026-07-17">2026年7月17日</time>
-                    <span>约 2 分钟阅读</span>
+                <div class="post-cover post-cover-html" aria-hidden="true">
+                    <span>HTML</span>
                 </div>
-                <p>记录我从零开始学习网站开发的过程。</p>
-                <a href="articles/first-post.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/first-post.html">我的第一篇博客</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">HTML</span>
+                        <time datetime="2026-07-17">2026年7月17日</time>
+                        <span>约 2 分钟阅读</span>
+                    </div>
+                    <p>记录我从零开始学习网站开发的过程。</p>
+                    <a class="read-more" href="articles/first-post.html">阅读全文 →</a>
+                </div>
             </article>
 
             <article data-category="html" data-tags="HTML 语义化 标签">
-                <h3>HTML 基础学习笔记</h3>
-                <div class="article-meta">
-                    <span class="article-tag">HTML</span>
-                    <time datetime="2026-07-16">2026年7月16日</time>
-                    <span>约 3 分钟阅读</span>
+                <div class="post-cover post-cover-html" aria-hidden="true">
+                    <span>HTML</span>
                 </div>
-                <p>认识 HTML 常用标签，并理解网页的基本结构。</p>
-                <a href="articles/html-notes.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/html-notes.html">HTML 基础学习笔记</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">HTML</span>
+                        <time datetime="2026-07-16">2026年7月16日</time>
+                        <span>约 3 分钟阅读</span>
+                    </div>
+                    <p>认识 HTML 常用标签，并理解网页的基本结构。</p>
+                    <a class="read-more" href="articles/html-notes.html">阅读全文 →</a>
+                </div>
             </article>
 
             <article data-category="css" data-tags="CSS 样式 盒模型 响应式">
-                <h3>CSS 入门：让网页更美观</h3>
-                <div class="article-meta">
-                    <span class="article-tag">CSS</span>
-                    <time datetime="2026-07-15">2026年7月15日</time>
-                    <span>约 3 分钟阅读</span>
+                <div class="post-cover post-cover-css" aria-hidden="true">
+                    <span>CSS</span>
                 </div>
-                <p>学习颜色、间距、边框和页面布局等基础知识。</p>
-                <a href="articles/css-notes.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/css-notes.html">CSS 入门：让网页更美观</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">CSS</span>
+                        <time datetime="2026-07-15">2026年7月15日</time>
+                        <span>约 3 分钟阅读</span>
+                    </div>
+                    <p>学习颜色、间距、边框和页面布局等基础知识。</p>
+                    <a class="read-more" href="articles/css-notes.html">阅读全文 →</a>
+                </div>
             </article>
                 <!-- ARTICLES_END -->
             <p id="no-results" hidden>没有找到符合条件的文章。</p>

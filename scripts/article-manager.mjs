@@ -58,14 +58,19 @@ function renderFilters(articles) {
 
 function renderCard(article) {
     return `            <article data-category="${escapeHtml(article.category)}" data-tags="${escapeHtml(article.tags.join(" "))}">
-                <h3>${escapeHtml(article.title)}</h3>
-                <div class="article-meta">
-                    <span class="article-tag">${escapeHtml(article.categoryLabel)}</span>
-                    <time datetime="${article.publishedDate}">${formatDate(article.publishedDate)}</time>
-                    <span>约 ${article.readingTime} 分钟阅读</span>
+                <div class="post-cover post-cover-${escapeHtml(article.category)}" aria-hidden="true">
+                    <span>${escapeHtml(article.categoryLabel)}</span>
                 </div>
-                <p>${escapeHtml(article.description)}</p>
-                <a href="articles/${article.slug}.html">阅读全文 →</a>
+                <div class="recent-post-info">
+                    <h3><a href="articles/${article.slug}.html">${escapeHtml(article.title)}</a></h3>
+                    <div class="article-meta">
+                        <span class="article-tag">${escapeHtml(article.categoryLabel)}</span>
+                        <time datetime="${article.publishedDate}">${formatDate(article.publishedDate)}</time>
+                        <span>约 ${article.readingTime} 分钟阅读</span>
+                    </div>
+                    <p>${escapeHtml(article.description)}</p>
+                    <a class="read-more" href="articles/${article.slug}.html">阅读全文 →</a>
+                </div>
             </article>`;
 }
 

@@ -1351,3 +1351,299 @@ body.dark-mode .table-of-contents a.active { color: var(--vp-brand); }
     .table-of-contents ol { columns: 1; }
     .article-actions { align-items: flex-start; flex-direction: column; }
 }
+
+/* ================================================================
+   Butterfly 风格首页：全屏封面、交错文章流、作者侧栏
+   ================================================================ */
+.home-page header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: min(78vh, 760px);
+    padding: 90px 24px 70px;
+    color: #fff;
+    background:
+        linear-gradient(180deg, rgba(8, 15, 29, .28), rgba(8, 15, 29, .7)),
+        url("../images/images.jpg") center 27% / cover no-repeat;
+    border: 0;
+    text-align: center;
+}
+
+.home-page header::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 90px;
+    background: linear-gradient(transparent, rgba(8, 15, 29, .25));
+    content: "";
+    pointer-events: none;
+}
+
+.home-page header h1 {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+    color: #fff;
+    font-size: clamp(38px, 7vw, 72px);
+    letter-spacing: .04em;
+    text-shadow: 0 4px 24px rgba(0,0,0,.55);
+    white-space: normal;
+}
+
+.home-page header h1::before { display: none; }
+
+.hero-subtitle {
+    position: relative;
+    z-index: 1;
+    margin: 16px 0 0;
+    color: rgba(255,255,255,.92);
+    font-size: clamp(16px, 2.2vw, 22px);
+    letter-spacing: .08em;
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+
+body:not(.home-page) .hero-subtitle { display: none; }
+
+.home-page header nav {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    justify-content: flex-end;
+    height: 64px;
+    padding: 0 max(28px, calc((100vw - 1400px) / 2));
+    background: linear-gradient(rgba(0,0,0,.35), transparent);
+}
+
+.home-page header nav::before {
+    margin-right: auto;
+    color: #fff;
+    content: "Star 的个人博客";
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+
+.home-page header nav a,
+.home-page header nav a:hover,
+.home-page header nav a.current {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+.home-page header nav a.current::after { background: #fff; }
+
+.home-page #theme-button {
+    position: absolute;
+    right: max(18px, calc((100vw - 1500px) / 2));
+    bottom: 22px;
+    z-index: 3;
+    color: transparent;
+    background: rgba(0,0,0,.38);
+    border-color: rgba(255,255,255,.28);
+}
+.home-page #theme-button::before { color: #fff; }
+
+.home-page main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 24px;
+    width: min(1180px, calc(100% - 40px));
+    margin-top: 36px;
+}
+
+.home-page #featured { display: none; }
+
+.home-page #articles {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.home-page #articles > h2 {
+    margin: 0 0 18px;
+    font-size: 28px;
+}
+
+.home-page #search-input {
+    width: calc(100% - 2px);
+    margin-bottom: 12px;
+    background: var(--vp-bg);
+    border: 1px solid var(--vp-divider);
+    box-shadow: 0 5px 18px rgba(30,41,59,.06);
+}
+
+.home-page .filter-buttons,
+.home-page .result-summary { padding: 0 2px; }
+
+.home-page #articles > article {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    min-height: 250px;
+    margin: 22px 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--vp-bg);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(30,41,59,.11);
+}
+
+.home-page #articles > article:nth-of-type(even) {
+    grid-template-columns: 58% 42%;
+}
+
+.post-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 250px;
+    overflow: hidden;
+    color: rgba(255,255,255,.95);
+    background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,.32), transparent 28%),
+        linear-gradient(135deg, #49b1f5, #7c6cf2);
+}
+
+.post-cover::before,
+.post-cover::after {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 50%;
+    content: "";
+}
+.post-cover::before { top: -70px; right: -45px; }
+.post-cover::after { bottom: -95px; left: -30px; width: 230px; height: 230px; }
+.post-cover span {
+    z-index: 1;
+    padding: 9px 18px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.post-cover-git { background: linear-gradient(135deg, #ff7e5f, #feb47b); }
+.post-cover-javascript { background: linear-gradient(135deg, #f6c945, #ef8f4d); }
+.post-cover-html { background: linear-gradient(135deg, #e44d68, #8f5fe8); }
+.post-cover-css { background: linear-gradient(135deg, #1fa2ff, #12d8fa 50%, #4f7cff); }
+.post-cover-log { background: linear-gradient(135deg, #29323c, #485563); }
+
+.home-page #articles > article:nth-of-type(even) .post-cover { grid-column: 2; grid-row: 1; }
+.home-page #articles > article:nth-of-type(even) .recent-post-info { grid-column: 1; grid-row: 1; }
+
+.recent-post-info {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 30px 34px;
+}
+.recent-post-info h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.4; }
+.recent-post-info h3 a { color: var(--vp-text-1); text-decoration: none; }
+.recent-post-info h3 a:hover { color: var(--vp-brand); }
+.recent-post-info p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 14px 0;
+    color: var(--vp-text-2);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+.read-more { color: var(--vp-brand); font-size: 14px; text-decoration: none; }
+
+.home-page #about {
+    position: sticky;
+    top: 82px;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 28px 22px 22px;
+    overflow: visible;
+    background: var(--vp-bg);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(30,41,59,.11);
+}
+.home-page #about::after { display: none; }
+.home-page #about .profile {
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+.home-page #about .profile-avatar {
+    flex-basis: 112px;
+    width: 112px;
+    height: 112px;
+}
+.home-page #about .profile-label { display: none; }
+.home-page #about .profile-info h2 { font-size: 24px; }
+.home-page #about .profile-info p:last-child { font-size: 14px; }
+.home-page .profile-stats { gap: 4px; margin-top: 20px; }
+.home-page .profile-stats div { padding: 8px 3px; background: transparent; }
+.home-page .profile-stats strong { font-size: 17px; }
+.home-page .profile-stats span { font-size: 11px; }
+
+.sidebar-card {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--vp-divider);
+}
+.sidebar-card h3 { margin: 0 0 12px; font-size: 15px; }
+.sidebar-card p { margin: 0; color: var(--vp-text-2); font-size: 13px; }
+.sidebar-latest a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 0;
+    color: var(--vp-text-1);
+    border-bottom: 1px dashed var(--vp-divider);
+    text-decoration: none;
+}
+.sidebar-latest a:hover strong { color: var(--vp-brand); }
+.sidebar-latest strong { font-size: 13px; font-weight: 600; line-height: 1.45; }
+.sidebar-latest time { color: var(--vp-text-3); font-size: 11px; }
+
+body.dark-mode.home-page #articles > article,
+body.dark-mode.home-page #about { background: var(--vp-bg-soft); }
+
+@media (max-width: 900px) {
+    .home-page main { grid-template-columns: 1fr; }
+    .home-page #articles { grid-column: 1; }
+    .home-page #about {
+        position: static;
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+    }
+    .home-page #about .profile { flex-direction: row; text-align: left; }
+    .home-page #about .profile-stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .home-page header { min-height: 62vh; padding: 88px 18px 50px; }
+    .home-page header nav { height: 58px; padding: 0 12px; }
+    .home-page header nav::before { content: "Star"; font-size: 16px; }
+    .home-page header nav a { padding: 10px 7px; font-size: 13px; }
+    .home-page main { width: calc(100% - 24px); margin-top: 24px; }
+    .home-page #articles > article,
+    .home-page #articles > article:nth-of-type(even) { grid-template-columns: 1fr; }
+    .home-page #articles > article:nth-of-type(even) .post-cover,
+    .home-page #articles > article:nth-of-type(even) .recent-post-info { grid-column: 1; grid-row: auto; }
+    .post-cover { min-height: 170px; }
+    .recent-post-info { padding: 24px 22px; }
+    .recent-post-info h3 { font-size: 20px; }
+    .home-page #about .profile { flex-direction: column; text-align: center; }
+}
