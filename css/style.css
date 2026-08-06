@@ -1486,11 +1486,26 @@ body:not(.home-page) .hero-subtitle { display: none; }
     width: 100%;
     margin: 0;
     padding: 54px max(20px, calc((100% - 1180px) / 2)) 72px;
-    background: var(--vp-bg);
+    isolation: isolate;
+    background: transparent;
+}
+
+.home-page main::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: min(1240px, calc(100% - 24px));
+    background: color-mix(in srgb, var(--vp-bg) 96%, transparent);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 0 42px rgba(8, 15, 29, .12);
+    content: "";
+    transform: translateX(-50%);
 }
 
 .home-page {
-    background-image: url("../images/hero-wallpaper.jpg");
+    background-image: url("../images/hero-wallpaper.jpg?v=20260806-hd");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -1661,7 +1676,7 @@ body.dark-mode.home-page #about { background: var(--vp-bg-soft); }
 
 body.dark-mode.home-page {
     background-color: #080b12;
-    background-image: url("../images/hero-wallpaper.jpg");
+    background-image: url("../images/hero-wallpaper.jpg?v=20260806-hd");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -1685,6 +1700,7 @@ body.dark-mode.home-page {
     .home-page header { min-height: 100vh; min-height: 100svh; padding: 88px 18px 50px; }
     .home-page,
     body.dark-mode.home-page { background-attachment: scroll; }
+    .home-page main::before { width: 100%; border-radius: 0; }
     .home-page header::before { background: linear-gradient(180deg, rgba(5, 10, 20, .1), rgba(5, 10, 20, .42)); }
     .home-page header nav { height: 58px; padding: 0 12px; }
     .home-page header nav::before { content: "Star"; font-size: 16px; }
