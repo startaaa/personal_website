@@ -46,7 +46,8 @@ for (const file of htmlFiles) {
             continue;
         }
 
-        const cleanTarget = target.split("#")[0];
+        // 查询参数和锚点不会改变本地文件路径，例如 style.css?v=2。
+        const cleanTarget = target.split(/[?#]/)[0];
         const resolvedTarget = path.resolve(path.dirname(file), cleanTarget);
         if (!fs.existsSync(resolvedTarget)) {
             errors.push(`${relativeFile}: 找不到 ${target}`);
